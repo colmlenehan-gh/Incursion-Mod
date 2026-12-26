@@ -11,7 +11,7 @@ def png(p,w,h,f):
  def chunk(t,x):return struct.pack('>I',len(x))+t+x+struct.pack('>I',zlib.crc32(t+x)&0xffffffff)
  px=b''.join(b'\0'+b''.join(bytes(f(x,y)) for x in range(w)) for y in range(h))
  p.write_bytes(b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',w,h,8,6,0,0,0))+chunk(b'IDAT',zlib.compress(px))+chunk(b'IEND',b''))
-items={'mjolnir':('Mjolnir',(164,188,213)), 'balance_gauntlet':('Balance Gauntlet',(220,153,43)), 'stormaxe':('Stormaxe',(55,196,217)), 'core_bomb':('Core Bomb',(213,63,75)), 'escape_pod':('Escape Pod',(100,174,224)), 'concord_cell':('Concord Cell',(90,221,167)), 'anchor_cell':('Anchor Cell',(144,133,217)), 'uru_ingot':('Uru Ingot',(161,181,206)), 'heart_of_storm':('Heart of the Storm',(74,212,245)), 'living_worldwood':('Living Worldwood',(117,172,78)), 'field_guide':('Incursion Field Guide',(228,191,120))}
+items={'mjolnir':('Mjolnir',(164,188,213)), 'balance_gauntlet':('Balance Gauntlet',(220,153,43)), 'stormaxe':('Stormaxe',(55,196,217)), 'core_bomb':('Core Bomb',(213,63,75)), 'escape_pod':('Escape Pod',(100,174,224)), 'concord_cell':('Concord Cell',(90,221,167)), 'anchor_cell':('Anchor Cell',(144,133,217)), 'uru_ingot':('Uru Ingot',(161,181,206)), 'heart_of_storm':('Heart of the Storm',(74,212,245)), 'living_worldwood':('Living Worldwood',(117,172,78)), 'field_guide':('Incursion Field Guide',(228,191,120)), 'project_cell':('Project Cell',(215,140,75)), 'shield_cell':('Shield Cell',(83,197,245)), 'oxygen_canister':('Oxygen Canister',(84,200,230)), 'missile_token':('Meteor Charge',(203,95,84)), 'ark_kit':('Ark Kit',(104,189,228)), 'merger_crystal':('Merger Crystal',(183,105,227)), 'banishment_key':('Banishment Key',(94,79,167)), 'bargain_seal':('Bargain Seal',(52,182,93))}
 def art(key,c):
  def f(x,y):
   rr=(x-7.5)**2+(y-7.5)**2
@@ -56,6 +56,14 @@ recipes={
  'heart_of_storm':([' A ','ARA',' A '],{'A':'minecraft:amethyst_shard','R':'minecraft:lightning_rod'}),
  'living_worldwood':(['SSS','SLS','SSS'],{'S':'minecraft:oak_sapling','L':'minecraft:oak_log'}),
  'stormaxe':(['UHN',' UW',' W '],{'U':'incursion_mod:uru_ingot','H':'incursion_mod:heart_of_storm','N':'minecraft:netherite_ingot','W':'incursion_mod:living_worldwood'}),
+ 'oxygen_canister':([' I ','IGI',' I '],{'I':'minecraft:iron_ingot','G':'minecraft:glass_bottle'}),
+ 'missile_token':(['CRC','RNR','CRC'],{'C':'incursion_mod:project_cell','R':'minecraft:redstone','N':'minecraft:netherite_scrap'}),
+ 'ark_kit':(['ICI','CPC','ICI'],{'I':'minecraft:iron_block','C':'incursion_mod:project_cell','P':'incursion_mod:escape_pod'}),
+ 'merger_crystal':(['ACA','CEC','ACA'],{'A':'minecraft:amethyst_shard','C':'incursion_mod:project_cell','E':'minecraft:ender_pearl'}),
+ 'banishment_key':(['OCO','CEC','OCO'],{'O':'minecraft:obsidian','C':'incursion_mod:project_cell','E':'minecraft:ender_eye'}),
+ 'bargain_seal':(['GCG','CEC','GCG'],{'G':'minecraft:gold_ingot','C':'incursion_mod:project_cell','E':'minecraft:emerald'}),
+ 'project_cell':(['IRI','RER','IRI'],{'I':'minecraft:iron_ingot','R':'minecraft:redstone','E':'minecraft:emerald'}),
+ 'shield_cell':(['ILI','LAL','ILI'],{'I':'minecraft:iron_ingot','L':'minecraft:lapis_lazuli','A':'minecraft:amethyst_shard'}),
  'field_guide':(['P','B'],{'P':'minecraft:paper','B':'minecraft:book'})
 }
 for name,(pattern,keys) in recipes.items():write_json(d/'recipe'/f'{name}.json',{'type':'minecraft:crafting_shaped','category':'misc','pattern':pattern,'key':{k:{'item':v} for k,v in keys.items()},'result':{'id':'incursion_mod:'+name,'count':1}})
@@ -64,7 +72,7 @@ for i in range(1,16):write_json(d/'dimension'/f'earth_{i}.json',{'type':'minecra
 for n,biome in [('space','the_void'),('summit','plains'),('throneworld','badlands'),('prison','desert')]:
  write_json(d/'dimension'/f'{n}.json',{'type':'minecraft:overworld','generator':{'type':'minecraft:flat','settings':{'biome':'minecraft:'+biome,'layers':[{'height':1,'block':'minecraft:bedrock'},{'height':4,'block':'minecraft:stone'},{'height':1,'block':'minecraft:smooth_stone'}],'structure_overrides':[],'lakes':False,'features':False}}})
 print('Generated',len(items),'item textures/models, 19 world definitions,',len(recipes),'recipes, icon and planet art.')
-blocks={'core_altar':('Earth Core Altar',(197,80,100)),'concord_terminal':('Concord Terminal',(73,190,152)),'anchor_pylon':('Anchor Pylon',(123,113,201))}
+blocks={'core_altar':('Earth Core Altar',(197,80,100)),'concord_terminal':('Concord Terminal',(73,190,152)),'anchor_pylon':('Anchor Pylon',(123,113,201)), 'project_terminal':('Project Terminal',(215,140,75)), 'shield_terminal':('Shield Terminal',(83,197,245)), 'meteor_silo':('Meteor Silo',(203,95,84)), 'ark_dock':('Ark Dock',(104,189,228)), 'merger_pylon':('Merger Pylon',(183,105,227)), 'exile_gate':('Exile Gate',(94,79,167)), 'bargain_altar':('Bargain Altar',(52,182,93))}
 for k,(label,col) in blocks.items():
  def texture(x,y,c=col):
   if x==0 or y==0 or x==15 or y==15:return (23,25,33,255)
@@ -77,7 +85,7 @@ for k,(label,col) in blocks.items():
  write_json(a/'models/item'/f'{k}.json',{'parent':'incursion_mod:block/'+k})
  lang['block.incursion_mod.'+k]=label
  write_json(d/'loot_table/blocks'/f'{k}.json',{'type':'minecraft:block','pools':[{'rolls':1,'entries':[{'type':'minecraft:item','name':'incursion_mod:'+k}],'conditions':[{'condition':'minecraft:survives_explosion'}]}]})
-for k,c in [('concord_terminal','minecraft:diamond'),('anchor_pylon','minecraft:amethyst_shard')]:
+for k,c in [('concord_terminal','minecraft:diamond'),('anchor_pylon','minecraft:amethyst_shard'),('project_terminal','minecraft:emerald'),('shield_terminal','minecraft:lapis_block'),('meteor_silo','minecraft:redstone_block'),('ark_dock','minecraft:iron_block'),('merger_pylon','minecraft:amethyst_block'),('exile_gate','minecraft:ender_eye'),('bargain_altar','minecraft:gold_block')]:
  write_json(d/'recipe'/f'{k}.json',{'type':'minecraft:crafting_shaped','category':'misc','pattern':['OSO','SCS','OSO'],'key':{'O':{'item':'minecraft:obsidian'},'S':{'item':'minecraft:iron_ingot'},'C':{'item':c}},'result':{'id':'incursion_mod:'+k,'count':1}})
 write_json(a/'lang/en_us.json',lang)
 essences={'verdant_shard':('Verdant Shard',(81,187,86)),'cinder_shard':('Cinder Shard',(230,100,51)),'tidal_shard':('Tidal Shard',(45,162,211)),'grove_shard':('Grove Shard',(88,144,76)),'frost_shard':('Frost Shard',(178,222,247)),'forge_shard':('Forge Shard',(155,140,130))}

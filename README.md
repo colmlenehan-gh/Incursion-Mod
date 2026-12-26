@@ -1,5 +1,5 @@
 # Incursion Mod
-**Development preview — 0.1.0-alpha.1**  
+**Development branch — 0.2.0-alpha.1** (see [new mechanics and limitations](DEVELOPMENT-V02.md); artifacts include the original alpha and the new development preview under artifacts/v0.2)
 Minecraft Java **1.21.1** • **Fabric Loader 0.16.14+** • **Fabric API 0.116.6+1.21.1** • Java 21.
 
 **Easy installation:** import the accompanying Incursion Mod .mrpack into the Modrinth App. It includes the unmodified official Fabric API and the mod JAR for private use. Alternatively, create a new Modrinth App instance, choose Fabric and Minecraft 1.21.1, add Fabric API for 1.21.1, then place the provided Incursion Mod JAR in the instance's `mods` folder. For multiplayer, copy the identical JAR and API into a fresh matching Fabric dedicated server’s mods folder. Do not mix with an existing world without a backup: 19 dimensions and irreversible fictional in-game death/destruction rules are added. Use this development preview locally; no public Modrinth listing has been submitted.
@@ -25,7 +25,7 @@ Minecraft Java **1.21.1** • **Fabric Loader 0.16.14+** • **Fabric API 0.116.
 - After midpoint, deaths are permanent. If the countdown reaches zero, the server resolves the plan outcome. Surviving citizens can travel post-incursion unless target Earth is destroyed/exiled. No irreversible real-world actions are taken.
 
 ### Build
-Install JDK 21, run `./gradlew clean build` (Windows: `gradlew.bat clean build`). Artifact `build/libs/Incursion-Mod-0.1.0-alpha.1.jar`. Sources JAR is separate and is not a playable mod. Run `./gradlew generateIncursionResources test` to regenerate the original art/data and unit tests. Run `./gradlew runGameTestServer` for Fabric’s isolated headless GameTest harness. Source intentionally excludes toolchain caches and Minecraft binaries. See RESEARCH.md, TODO.md, TEST-REPORT.md.
+Install JDK 21, run `./gradlew clean build` (Windows: `gradlew.bat clean build`). Artifact `build/libs/Incursion-Mod-0.2.0-alpha.1.jar`. Sources JAR is separate and is not a playable mod. Run `./gradlew generateIncursionResources test` to regenerate the original art/data and unit tests. Run `./gradlew runGameTestServer` for Fabric’s isolated headless GameTest harness. Source intentionally excludes toolchain caches and Minecraft binaries. See RESEARCH.md, TODO.md, TEST-REPORT.md.
 
 ### Safety and compatibility
 Test in a new disposable world. No network telemetry, no external services, original procedural pixel art / Minecraft built-in sound event identifiers. Development prototype. The public Modrinth site currently forbids primarily AI-generated projects; this is intended only for the Modrinth App local instance, not listing/submission.

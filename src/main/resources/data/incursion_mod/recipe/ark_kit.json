@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ICI",
+    "CPC",
+    "ICI"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_block"
+    },
+    "C": {
+      "item": "incursion_mod:project_cell"
+    },
+    "P": {
+      "item": "incursion_mod:escape_pod"
+    }
+  },
+  "result": {
+    "id": "incursion_mod:ark_kit",
+    "count": 1
+  }
+}

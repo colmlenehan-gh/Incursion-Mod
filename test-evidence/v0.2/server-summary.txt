@@ -1,0 +1,6 @@
+[16:56:04] [Server thread/INFO] (incursion_mod) Incursion Mod ready: 19 custom dimensions present
+[16:56:16] [Server thread/INFO] (Minecraft) ========= 3 GAME TESTS COMPLETE IN 12.00 s ======================
+[16:56:16] [Server thread/INFO] (Minecraft) All 3 required tests passed :)
+[16:56:19] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+BUILD SUCCESSFUL in 1m 29s
+15 actionable tasks: 12 executed, 3 up-to-date

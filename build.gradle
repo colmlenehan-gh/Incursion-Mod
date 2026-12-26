@@ -1,5 +1,5 @@
 plugins { id 'fabric-loom' version '1.9.2'; id 'maven-publish' }
-version = '0.1.0-alpha.1'
+version = '0.2.0-alpha.1'
 group = 'dev.incursion'
 base { archivesName = 'Incursion-Mod' }
 repositories { mavenCentral() }
@@ -26,3 +26,5 @@ loom.runs {
   vmArg '-Dfabric-api.gametest.report-file=reports/incursion-gametest.xml'
  }
 }
+
+jar { from("LICENSE") }

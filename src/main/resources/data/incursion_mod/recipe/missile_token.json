@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CRC",
+    "RNR",
+    "CRC"
+  ],
+  "key": {
+    "C": {
+      "item": "incursion_mod:project_cell"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "N": {
+      "item": "minecraft:netherite_scrap"
+    }
+  },
+  "result": {
+    "id": "incursion_mod:missile_token",
+    "count": 1
+  }
+}

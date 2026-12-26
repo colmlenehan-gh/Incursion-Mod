@@ -1,0 +1,27 @@
+name: Incursion development verification
+on:
+  push:
+    branches: [development-v0.2]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew generateIncursionResources clean build runGameTestServer --warning-mode all
+      - run: git diff --exit-code -- src/main/resources
+      - uses: actions/upload-artifact@v4
+        with:
+          name: incursion-verification
+          path: |
+            build/libs/*.jar
+            build/test-results/test/*.xml
+            run/gametest/reports/*.xml

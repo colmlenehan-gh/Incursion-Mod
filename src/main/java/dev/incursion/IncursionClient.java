@@ -22,12 +22,11 @@ public final class IncursionClient implements ClientModInitializer {
    long remain=Math.max(0,s.remaining()-(s.paused()?0:Math.min(2000,System.currentTimeMillis()-received)));
    float p=s.duration()>0?(float)Math.max(0,Math.min(1,1-remain/(double)s.duration())):0f;
    float size=1.5f+16f*p;if(s.ending()==Season.Ending.HARMONY.ordinal())size=3.0f;
-   int count=Math.min(3,Math.max(1,s.earthCount()-1));
-   float[][] dirs={{0,30,-48},{44,26,18},{-45,35,12}};
+   int mask=s.visibleEarthMask()&~(1<<(s.earth()-1));int count=Integer.bitCount(mask);if(count==0)return;
    RenderSystem.enableDepthTest();RenderSystem.depthMask(false);RenderSystem.enableBlend();RenderSystem.defaultBlendFunc();RenderSystem.disableCull();
    try{RenderSystem.setShader(GameRenderer::getPositionTexShader);RenderSystem.setShaderTexture(0,PLANET);
-   for(int i=0;i<count;i++){stack.pushPose();try{float[] d=dirs[i];stack.translate(d[0],d[1],d[2]);stack.mulPose(context.camera().rotation());float r=size/(1+i*.7f);Matrix4f mat=stack.last().pose();BufferBuilder b=Tesselator.getInstance().begin(VertexFormat.Mode.QUADS,DefaultVertexFormat.POSITION_TEX);b.addVertex(mat,-r,-r,0).setUv(0,1);b.addVertex(mat,r,-r,0).setUv(1,1);b.addVertex(mat,r,r,0).setUv(1,0);b.addVertex(mat,-r,r,0).setUv(0,0);BufferUploader.drawWithShader(b.buildOrThrow());}finally{stack.popPose();}}
-   }finally{RenderSystem.depthMask(true);RenderSystem.enableCull();RenderSystem.disableBlend();}
+   for(int i=0;i<count;i++){int earthNumber=Integer.numberOfTrailingZeros(mask);mask&=mask-1;stack.pushPose();try{double azimuth=2*Math.PI*i/count+Math.PI*(s.earth()%7)/7;float distance=64;float altitude=i<3?26:44+(i%3)*7;stack.translate((float)(Math.sin(azimuth)*distance),altitude,(float)(Math.cos(azimuth)*distance));stack.mulPose(context.camera().rotation());float r=i<3?size/(1+i*.5f):size*.19f;float red=1,green=1,blue=1;if(p>.75f&&s.ending()!=Season.Ending.HARMONY.ordinal()){green=1-.45f*(p-.75f)*4;blue=1-.15f*(p-.75f)*4;}if((s.damagedEarthMask()&(1<<earthNumber))!=0){green*=.65f;blue*=.65f;}RenderSystem.setShaderColor(red,green,blue,1);Matrix4f mat=stack.last().pose();BufferBuilder b=Tesselator.getInstance().begin(VertexFormat.Mode.QUADS,DefaultVertexFormat.POSITION_TEX);b.addVertex(mat,-r,-r,0).setUv(0,1);b.addVertex(mat,r,-r,0).setUv(1,1);b.addVertex(mat,r,r,0).setUv(1,0);b.addVertex(mat,-r,r,0).setUv(0,0);BufferUploader.drawWithShader(b.buildOrThrow());}finally{stack.popPose();}}
+   }finally{RenderSystem.setShaderColor(1,1,1,1);RenderSystem.depthMask(true);RenderSystem.enableCull();RenderSystem.disableBlend();}
   });
  }
 }

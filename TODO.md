@@ -1,3 +1,7 @@
+# Development status
+
+For the v0.2 checkpoint, see [DEVELOPMENT-V02.md](DEVELOPMENT-V02.md). The following is the historical v0.1 feature inventory, retained as a baseline rather than a description of current v0.2 code.
+
 # Honest feature matrix
 This is an alpha preview, not v1.0. "Implemented" means source is present; runtime verification is separately documented in TEST-REPORT.md.
 

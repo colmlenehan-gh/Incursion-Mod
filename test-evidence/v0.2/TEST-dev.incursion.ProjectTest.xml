@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.incursion.ProjectTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-26T16:55:29" hostname="72cacd493ce3" time="0.194">
+  <properties/>
+  <testcase name="projectCancellation()" classname="dev.incursion.ProjectTest" time="0.052"/>
+  <testcase name="banishmentAndBargain()" classname="dev.incursion.ProjectTest" time="0.004"/>
+  <testcase name="arkIncreasesCapacity()" classname="dev.incursion.ProjectTest" time="0.001"/>
+  <testcase name="secondIncursionResetsHardcoreAndVotes()" classname="dev.incursion.ProjectTest" time="0.002"/>
+  <testcase name="shieldInterceptsAndMissileScars()" classname="dev.incursion.ProjectTest" time="0.006"/>
+  <testcase name="electionTreasuryAndTreaty()" classname="dev.incursion.ProjectTest" time="0.013"/>
+  <testcase name="mergerRequiresMutualConsent()" classname="dev.incursion.ProjectTest" time="0.004"/>
+  <testcase name="exactImpactCutoff()" classname="dev.incursion.ProjectTest" time="0.004"/>
+  <testcase name="operationRoundTrip()" classname="dev.incursion.ProjectTest" time="0.091"/>
+  <testcase name="roleReplacementAndTrial()" classname="dev.incursion.ProjectTest" time="0.004"/>
+  <testcase name="pauseProtectsPendingProject()" classname="dev.incursion.ProjectTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

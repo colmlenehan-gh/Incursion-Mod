@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.incursion.SeasonTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-26T16:55:29" hostname="72cacd493ce3" time="0.055">
+  <properties/>
+  <testcase name="coreArmAndDisarm()" classname="dev.incursion.SeasonTest" time="0.003"/>
+  <testcase name="endings()" classname="dev.incursion.SeasonTest" time="0.001"/>
+  <testcase name="lateJoin()" classname="dev.incursion.SeasonTest" time="0.002"/>
+  <testcase name="prayerOutcomes()" classname="dev.incursion.SeasonTest" time="0.001"/>
+  <testcase name="escapeCapacityAndDeath()" classname="dev.incursion.SeasonTest" time="0.004"/>
+  <testcase name="distribution3and15()" classname="dev.incursion.SeasonTest" time="0.008"/>
+  <testcase name="pauseClock()" classname="dev.incursion.SeasonTest" time="0.001"/>
+  <testcase name="snapRules()" classname="dev.incursion.SeasonTest" time="0.008"/>
+  <testcase name="midpointPersistence()" classname="dev.incursion.SeasonTest" time="0.013"/>
+  <testcase name="voteQuorum()" classname="dev.incursion.SeasonTest" time="0.002"/>
+  <testcase name="capReject()" classname="dev.incursion.SeasonTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

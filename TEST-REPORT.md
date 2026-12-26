@@ -1,3 +1,7 @@
+# Historical v0.1 test evidence
+
+The original evidence below is for 0.1.0-alpha.1 only. New v0.2 test evidence is stored separately after verification.
+
 # Incursion Mod test report — 26 Dec 2026
 Version 0.1.0-alpha.1 for Minecraft 1.21.1, Fabric Loader 0.16.14, API 0.116.6+1.21.1, Java 21.
 
