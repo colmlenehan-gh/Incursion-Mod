@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Deterministic original art and JSON. No downloaded visual assets."""
+import json, math, random, struct, zlib
+from pathlib import Path
+root=Path(__file__).resolve().parents[1]/'src/main/resources'
+a=root/'assets/incursion_mod'; d=root/'data/incursion_mod'
+def write_json(p,obj):
+ p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(obj,indent=2)+'\n')
+def png(p,w,h,f):
+ p.parent.mkdir(parents=True,exist_ok=True)
+ def chunk(t,x):return struct.pack('>I',len(x))+t+x+struct.pack('>I',zlib.crc32(t+x)&0xffffffff)
+ px=b''.join(b'\0'+b''.join(bytes(f(x,y)) for x in range(w)) for y in range(h))
+ p.write_bytes(b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',w,h,8,6,0,0,0))+chunk(b'IDAT',zlib.compress(px))+chunk(b'IEND',b''))
+items={'mjolnir':('Mjolnir',(164,188,213)), 'balance_gauntlet':('Balance Gauntlet',(220,153,43)), 'stormaxe':('Stormaxe',(55,196,217)), 'core_bomb':('Core Bomb',(213,63,75)), 'escape_pod':('Escape Pod',(100,174,224)), 'concord_cell':('Concord Cell',(90,221,167)), 'anchor_cell':('Anchor Cell',(144,133,217)), 'uru_ingot':('Uru Ingot',(161,181,206)), 'heart_of_storm':('Heart of the Storm',(74,212,245)), 'living_worldwood':('Living Worldwood',(117,172,78)), 'field_guide':('Incursion Field Guide',(228,191,120))}
+def art(key,c):
+ def f(x,y):
+  rr=(x-7.5)**2+(y-7.5)**2
+  if key=='mjolnir': inside=(2<=x<=13 and 2<=y<=6) or (7<=x<=8 and 6<=y<=14)
+  elif key=='stormaxe':inside=(6<=x<=8 and 3<=y<=14) or (2<=x<=13 and 2<=y<=7 and abs(x-7)<8-y//2)
+  elif key=='balance_gauntlet':inside=(4<=x<=11 and 5<=y<=13) or (3<=x<=12 and 2<=y<=6 and x not in [5,8,11])
+  elif key=='escape_pod':inside=(rr<39 and 2<=y<=12) or (4<=x<=11 and y==13)
+  elif key=='uru_ingot':inside=3<=x<=12 and 5<=y<=11 and x+y>7 and x+y<23
+  elif key=='living_worldwood':inside=4<=x<=11 and 1<=y<=14
+  elif key=='field_guide':inside=2<=x<=13 and 2<=y<=13
+  else:inside=rr<44 and abs(x-7.5)+abs(y-7.5)<9
+  if not inside:return (0,0,0,0)
+  shade=(1.15 if x<6 else .76 if x>10 else 1.0)
+  if (x+y)%7==0:shade*=.84
+  if key=='core_bomb' and 6<=x<=9 and 6<=y<=9:return (255,223,105,255)
+  if key=='balance_gauntlet' and 5<=x<=10 and y==7:return (64,172,224,255)
+  return tuple(max(0,min(255,int(v*shade))) for v in c)+(255,)
+ return f
+lang={}
+for k,(label,col) in items.items():
+ lang['item.incursion_mod.'+k]=label
+ png(a/'textures/item'/f'{k}.png',16,16,art(k,col))
+ write_json(a/'models/item'/f'{k}.json',{'parent':'minecraft:item/generated','textures':{'layer0':'incursion_mod:item/'+k}})
+write_json(a/'lang/en_us.json',lang)
+def planet(x,y,n=64):
+ xx=(x-(n-1)/2)/(n*.46);yy=(y-(n-1)/2)/(n*.46);r=xx*xx+yy*yy
+ if r>1:return (0,0,0,0)
+ shade=.50+.5*max(0,math.sqrt(1-r)+xx*.26-yy*.24)
+ noise=math.sin(x*.31)*math.cos(y*.28)+math.sin(x*.17+y*.45)*.55
+ c=(76,155,105) if noise>.22 else (42,94,174)
+ if abs(yy)>.83:c=(211,232,241)
+ if r>.90:c=(117,189,238)
+ return tuple(int(min(255,v*shade)) for v in c)+(255,)
+png(a/'textures/gui/planet.png',64,64,planet)
+png(a/'icon.png',128,128,lambda x,y:planet(x,y,128) if (x-63)**2+(y-63)**2<3400 else (18,23,39,255))
+recipes={
+ 'escape_pod':(['ICI','IRI','IPI'],{'I':'minecraft:iron_ingot','C':'minecraft:glass','R':'minecraft:redstone','P':'minecraft:piston'}),
+ 'core_bomb':(['ONO','NGN','ORO'],{'O':'minecraft:obsidian','N':'minecraft:netherite_scrap','G':'minecraft:ghast_tear','R':'minecraft:redstone_block'}),
+ 'concord_cell':(['DRD','RER','DRD'],{'D':'minecraft:diamond','R':'minecraft:redstone_block','E':'minecraft:ender_pearl'}),
+ 'anchor_cell':(['OOO','IRI','OOO'],{'O':'minecraft:obsidian','I':'minecraft:iron_block','R':'minecraft:amethyst_shard'}),
+ 'uru_ingot':([' N ','IDI',' N '],{'N':'minecraft:netherite_scrap','I':'minecraft:iron_ingot','D':'minecraft:diamond'}),
+ 'heart_of_storm':([' A ','ARA',' A '],{'A':'minecraft:amethyst_shard','R':'minecraft:lightning_rod'}),
+ 'living_worldwood':(['SSS','SLS','SSS'],{'S':'minecraft:oak_sapling','L':'minecraft:oak_log'}),
+ 'stormaxe':(['UHN',' UW',' W '],{'U':'incursion_mod:uru_ingot','H':'incursion_mod:heart_of_storm','N':'minecraft:netherite_ingot','W':'incursion_mod:living_worldwood'}),
+ 'field_guide':(['P','B'],{'P':'minecraft:paper','B':'minecraft:book'})
+}
+for name,(pattern,keys) in recipes.items():write_json(d/'recipe'/f'{name}.json',{'type':'minecraft:crafting_shaped','category':'misc','pattern':pattern,'key':{k:{'item':v} for k,v in keys.items()},'result':{'id':'incursion_mod:'+name,'count':1}})
+biomes=['plains','badlands','warm_ocean','old_growth_pine_taiga','snowy_plains','stony_peaks']
+for i in range(1,16):write_json(d/'dimension'/f'earth_{i}.json',{'type':'minecraft:overworld','generator':{'type':'minecraft:noise','settings':'minecraft:overworld','biome_source':{'type':'minecraft:fixed','biome':'minecraft:'+biomes[(i-1)%6]}}})
+for n,biome in [('space','the_void'),('summit','plains'),('throneworld','badlands'),('prison','desert')]:
+ write_json(d/'dimension'/f'{n}.json',{'type':'minecraft:overworld','generator':{'type':'minecraft:flat','settings':{'biome':'minecraft:'+biome,'layers':[{'height':1,'block':'minecraft:bedrock'},{'height':4,'block':'minecraft:stone'},{'height':1,'block':'minecraft:smooth_stone'}],'structure_overrides':[],'lakes':False,'features':False}}})
+print('Generated',len(items),'item textures/models, 19 world definitions,',len(recipes),'recipes, icon and planet art.')
+blocks={'core_altar':('Earth Core Altar',(197,80,100)),'concord_terminal':('Concord Terminal',(73,190,152)),'anchor_pylon':('Anchor Pylon',(123,113,201))}
+for k,(label,col) in blocks.items():
+ def texture(x,y,c=col):
+  if x==0 or y==0 or x==15 or y==15:return (23,25,33,255)
+  if (x+y)%5==0:return (38,44,55,255)
+  if 5<=x<=10 and 5<=y<=10:return (min(255,c[0]+30),min(255,c[1]+30),min(255,c[2]+30),255)
+  return c+(255,)
+ png(a/'textures/block'/f'{k}.png',16,16,texture)
+ write_json(a/'blockstates'/f'{k}.json',{'variants':{'':{'model':'incursion_mod:block/'+k}}})
+ write_json(a/'models/block'/f'{k}.json',{'parent':'minecraft:block/cube_all','textures':{'all':'incursion_mod:block/'+k}})
+ write_json(a/'models/item'/f'{k}.json',{'parent':'incursion_mod:block/'+k})
+ lang['block.incursion_mod.'+k]=label
+ write_json(d/'loot_table/blocks'/f'{k}.json',{'type':'minecraft:block','pools':[{'rolls':1,'entries':[{'type':'minecraft:item','name':'incursion_mod:'+k}],'conditions':[{'condition':'minecraft:survives_explosion'}]}]})
+for k,c in [('concord_terminal','minecraft:diamond'),('anchor_pylon','minecraft:amethyst_shard')]:
+ write_json(d/'recipe'/f'{k}.json',{'type':'minecraft:crafting_shaped','category':'misc','pattern':['OSO','SCS','OSO'],'key':{'O':{'item':'minecraft:obsidian'},'S':{'item':'minecraft:iron_ingot'},'C':{'item':c}},'result':{'id':'incursion_mod:'+k,'count':1}})
+write_json(a/'lang/en_us.json',lang)
+essences={'verdant_shard':('Verdant Shard',(81,187,86)),'cinder_shard':('Cinder Shard',(230,100,51)),'tidal_shard':('Tidal Shard',(45,162,211)),'grove_shard':('Grove Shard',(88,144,76)),'frost_shard':('Frost Shard',(178,222,247)),'forge_shard':('Forge Shard',(155,140,130))}
+for k,(label,col) in essences.items():
+ png(a/'textures/item'/f'{k}.png',16,16,art(k,col))
+ write_json(a/'models/item'/f'{k}.json',{'parent':'minecraft:item/generated','textures':{'layer0':'incursion_mod:item/'+k}})
+ lang['item.incursion_mod.'+k]=label
+write_json(a/'lang/en_us.json',lang)
+write_json(d/'recipe/concord_trade.json',{'type':'minecraft:crafting_shapeless','category':'misc','ingredients':[{'item':'incursion_mod:verdant_shard'},{'item':'incursion_mod:cinder_shard'},{'item':'incursion_mod:tidal_shard'},{'item':'minecraft:redstone_block'}],'result':{'id':'incursion_mod:concord_cell','count':1}})
+write_json(d/'advancement/field_guide.json',{'display':{'icon':{'id':'incursion_mod:field_guide'},'title':{'text':'Across the Incursion'},'description':{'text':'Receive the Incursion field guide.'},'background':'minecraft:textures/block/deepslate.png','frame':'task','show_toast':True,'announce_to_chat':False,'hidden':False},'criteria':{'guide':{'trigger':'minecraft:inventory_changed','conditions':{'items':[{'items':'incursion_mod:field_guide'}]}}}})
+# Standalone world preset (select it explicitly when creating a dedicated server or integrated world).
+vanilla={
+ 'minecraft:overworld':{'type':'minecraft:overworld','generator':{'type':'minecraft:noise','settings':'minecraft:overworld','biome_source':{'type':'minecraft:multi_noise','preset':'minecraft:overworld'}}},
+ 'minecraft:the_nether':{'type':'minecraft:the_nether','generator':{'type':'minecraft:noise','settings':'minecraft:nether','biome_source':{'type':'minecraft:multi_noise','preset':'minecraft:nether'}}},
+ 'minecraft:the_end':{'type':'minecraft:the_end','generator':{'type':'minecraft:noise','settings':'minecraft:end','biome_source':{'type':'minecraft:the_end'}}}
+}
+dims=dict(vanilla)
+for f in sorted((d/'dimension').glob('*.json')):dims['incursion_mod:'+f.stem]=json.loads(f.read_text())
+write_json(d/'worldgen/world_preset/incursion.json',{'dimensions':dims})
+write_json(root/'data/minecraft/tags/worldgen/world_preset/normal.json',{'replace':False,'values':['incursion_mod:incursion']})
+lang['generator.incursion_mod.incursion']='Incursion Mod'
+write_json(a/'lang/en_us.json',lang)

@@ -1,0 +1,7 @@
+.gradle/
+build/
+run/
+toolchain/
+.gradle-home/
+*.log
+delivery/

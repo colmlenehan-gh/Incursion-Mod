@@ -1,0 +1,305 @@
+{
+  "dimensions": {
+    "minecraft:overworld": {
+      "type": "minecraft:overworld",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "minecraft:overworld",
+        "biome_source": {
+          "type": "minecraft:multi_noise",
+          "preset": "minecraft:overworld"
+        }
+      }
+    },
+    "minecraft:the_nether": {
+      "type": "minecraft:the_nether",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "minecraft:nether",
+        "biome_source": {
+          "type": "minecraft:multi_noise",
+          "preset": "minecraft:nether"
+        }
+      }
+    },
+    "minecraft:the_end": {
+      "type": "minecraft:the_end",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "minecraft:end",
+        "biome_source": {
+          "type": "minecraft:the_end"
+        }
+      }
+    },
+    "incursion_mod:earth_1": {
+      "type": "minecraft:overworld",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "minecraft:overworld",
+        "biome_source": {
+          "type": "minecraft:fixed",
+          "biome": "minecraft:plains"
+        }
+      }
+    },
+    "incursion_mod:earth_10": {
+      "type": "minecraft:overworld",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "minecraft:overworld",
+        "biome_source": {
+          "type": "minecraft:fixed",
+          "biome": "minecraft:old_growth_pine_taiga"
+        }
+      }
+    },
+    "incursion_mod:earth_11": {
+      "type": "minecraft:overworld",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "minecraft:overworld",
+        "biome_source": {
+          "type": "minecraft:fixed",
+          "biome": "minecraft:snowy_plains"
+        }
+      }
+    },
+    "incursion_mod:earth_12": {
+      "type": "minecraft:overworld",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "minecraft:overworld",
+        "biome_source": {
+          "type": "minecraft:fixed",
+          "biome": "minecraft:stony_peaks"
+        }
+      }
+    },
+    "incursion_mod:earth_13": {
+      "type": "minecraft:overworld",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "minecraft:overworld",
+        "biome_source": {
+          "type": "minecraft:fixed",
+          "biome": "minecraft:plains"
+        }
+      }
+    },
+    "incursion_mod:earth_14": {
+      "type": "minecraft:overworld",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "minecraft:overworld",
+        "biome_source": {
+          "type": "minecraft:fixed",
+          "biome": "minecraft:badlands"
+        }
+      }
+    },
+    "incursion_mod:earth_15": {
+      "type": "minecraft:overworld",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "minecraft:overworld",
+        "biome_source": {
+          "type": "minecraft:fixed",
+          "biome": "minecraft:warm_ocean"
+        }
+      }
+    },
+    "incursion_mod:earth_2": {
+      "type": "minecraft:overworld",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "minecraft:overworld",
+        "biome_source": {
+          "type": "minecraft:fixed",
+          "biome": "minecraft:badlands"
+        }
+      }
+    },
+    "incursion_mod:earth_3": {
+      "type": "minecraft:overworld",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "minecraft:overworld",
+        "biome_source": {
+          "type": "minecraft:fixed",
+          "biome": "minecraft:warm_ocean"
+        }
+      }
+    },
+    "incursion_mod:earth_4": {
+      "type": "minecraft:overworld",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "minecraft:overworld",
+        "biome_source": {
+          "type": "minecraft:fixed",
+          "biome": "minecraft:old_growth_pine_taiga"
+        }
+      }
+    },
+    "incursion_mod:earth_5": {
+      "type": "minecraft:overworld",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "minecraft:overworld",
+        "biome_source": {
+          "type": "minecraft:fixed",
+          "biome": "minecraft:snowy_plains"
+        }
+      }
+    },
+    "incursion_mod:earth_6": {
+      "type": "minecraft:overworld",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "minecraft:overworld",
+        "biome_source": {
+          "type": "minecraft:fixed",
+          "biome": "minecraft:stony_peaks"
+        }
+      }
+    },
+    "incursion_mod:earth_7": {
+      "type": "minecraft:overworld",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "minecraft:overworld",
+        "biome_source": {
+          "type": "minecraft:fixed",
+          "biome": "minecraft:plains"
+        }
+      }
+    },
+    "incursion_mod:earth_8": {
+      "type": "minecraft:overworld",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "minecraft:overworld",
+        "biome_source": {
+          "type": "minecraft:fixed",
+          "biome": "minecraft:badlands"
+        }
+      }
+    },
+    "incursion_mod:earth_9": {
+      "type": "minecraft:overworld",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "minecraft:overworld",
+        "biome_source": {
+          "type": "minecraft:fixed",
+          "biome": "minecraft:warm_ocean"
+        }
+      }
+    },
+    "incursion_mod:prison": {
+      "type": "minecraft:overworld",
+      "generator": {
+        "type": "minecraft:flat",
+        "settings": {
+          "biome": "minecraft:desert",
+          "layers": [
+            {
+              "height": 1,
+              "block": "minecraft:bedrock"
+            },
+            {
+              "height": 4,
+              "block": "minecraft:stone"
+            },
+            {
+              "height": 1,
+              "block": "minecraft:smooth_stone"
+            }
+          ],
+          "structure_overrides": [],
+          "lakes": false,
+          "features": false
+        }
+      }
+    },
+    "incursion_mod:space": {
+      "type": "minecraft:overworld",
+      "generator": {
+        "type": "minecraft:flat",
+        "settings": {
+          "biome": "minecraft:the_void",
+          "layers": [
+            {
+              "height": 1,
+              "block": "minecraft:bedrock"
+            },
+            {
+              "height": 4,
+              "block": "minecraft:stone"
+            },
+            {
+              "height": 1,
+              "block": "minecraft:smooth_stone"
+            }
+          ],
+          "structure_overrides": [],
+          "lakes": false,
+          "features": false
+        }
+      }
+    },
+    "incursion_mod:summit": {
+      "type": "minecraft:overworld",
+      "generator": {
+        "type": "minecraft:flat",
+        "settings": {
+          "biome": "minecraft:plains",
+          "layers": [
+            {
+              "height": 1,
+              "block": "minecraft:bedrock"
+            },
+            {
+              "height": 4,
+              "block": "minecraft:stone"
+            },
+            {
+              "height": 1,
+              "block": "minecraft:smooth_stone"
+            }
+          ],
+          "structure_overrides": [],
+          "lakes": false,
+          "features": false
+        }
+      }
+    },
+    "incursion_mod:throneworld": {
+      "type": "minecraft:overworld",
+      "generator": {
+        "type": "minecraft:flat",
+        "settings": {
+          "biome": "minecraft:badlands",
+          "layers": [
+            {
+              "height": 1,
+              "block": "minecraft:bedrock"
+            },
+            {
+              "height": 4,
+              "block": "minecraft:stone"
+            },
+            {
+              "height": 1,
+              "block": "minecraft:smooth_stone"
+            }
+          ],
+          "structure_overrides": [],
+          "lakes": false,
+          "features": false
+        }
+      }
+    }
+  }
+}

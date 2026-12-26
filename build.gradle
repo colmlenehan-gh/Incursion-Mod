@@ -1,0 +1,28 @@
+plugins { id 'fabric-loom' version '1.9.2'; id 'maven-publish' }
+version = '0.1.0-alpha.1'
+group = 'dev.incursion'
+base { archivesName = 'Incursion-Mod' }
+repositories { mavenCentral() }
+dependencies {
+ minecraft 'com.mojang:minecraft:1.21.1'
+ mappings loom.officialMojangMappings()
+ modImplementation 'net.fabricmc:fabric-loader:0.16.14'
+ modImplementation 'net.fabricmc.fabric-api:fabric-api:0.116.6+1.21.1'
+ testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+ testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+java { toolchain.languageVersion = JavaLanguageVersion.of(21); withSourcesJar() }
+tasks.withType(JavaCompile).configureEach { options.release = 21; options.encoding = 'UTF-8' }
+test { useJUnitPlatform() }
+processResources { inputs.property 'version', version; filesMatching('fabric.mod.json') { expand(version: version) } }
+loom { runs { server { server(); runDir 'run/server' } } }
+tasks.register('generateIncursionResources', Exec) { commandLine 'python3', 'scripts/generate_resources.py' }
+loom.runs {
+ gameTestServer {
+  server()
+  name 'Incursion GameTest server'
+  runDir 'run/gametest'
+  vmArg '-Dfabric-api.gametest'
+  vmArg '-Dfabric-api.gametest.report-file=reports/incursion-gametest.xml'
+ }
+}
