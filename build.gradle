@@ -23,6 +23,6 @@ loom.runs {
   name 'Incursion GameTest server'
   runDir 'run/gametest'
   vmArg '-Dfabric-api.gametest'
-  vmArg '-Dfabric-api.gametest.report-file=incursion-gametest.xml'
+  vmArg '-Dfabric-api.gametest.report-file=reports/incursion-gametest.xml'
  }
 }
