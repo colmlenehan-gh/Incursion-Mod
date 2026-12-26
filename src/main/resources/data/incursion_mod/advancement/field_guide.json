@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "incursion_mod:field_guide"
+    },
+    "title": {
+      "text": "Across the Incursion"
+    },
+    "description": {
+      "text": "Receive the Incursion field guide."
+    },
+    "background": "minecraft:textures/block/deepslate.png",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "guide": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "incursion_mod:field_guide"
+          }
+        ]
+      }
+    }
+  }
+}

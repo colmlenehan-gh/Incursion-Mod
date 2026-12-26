@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "incursion_mod:verdant_shard"
+    },
+    {
+      "item": "incursion_mod:cinder_shard"
+    },
+    {
+      "item": "incursion_mod:tidal_shard"
+    },
+    {
+      "item": "minecraft:redstone_block"
+    }
+  ],
+  "result": {
+    "id": "incursion_mod:concord_cell",
+    "count": 1
+  }
+}

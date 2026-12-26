@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.incursion.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "LivingDamageMixin",
+    "PlayerDropMixin",
+    "MenuGuardMixin",
+    "ItemPickupMixin",
+    "CraftMixin",
+    "GameTestPresetMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

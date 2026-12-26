@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "incursion_mod",
+  "version": "${version}",
+  "name": "Incursion Mod",
+  "description": "A server-authoritative multi-Earth survival season prototype.",
+  "authors": [
+    "Incursion Mod contributors"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "icon": "assets/incursion_mod/icon.png",
+  "entrypoints": {
+    "main": [
+      "dev.incursion.IncursionMod"
+    ],
+    "client": [
+      "dev.incursion.IncursionClient"
+    ],
+    "fabric-datagen": [
+      "dev.incursion.IncursionDataGen"
+    ],
+    "fabric-gametest": [
+      "dev.incursion.IncursionGameTests"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.14",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": ">=0.116.6+1.21.1"
+  },
+  "mixins": [
+    "incursion_mod.mixins.json"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "UHN",
+    " UW",
+    " W "
+  ],
+  "key": {
+    "U": {
+      "item": "incursion_mod:uru_ingot"
+    },
+    "H": {
+      "item": "incursion_mod:heart_of_storm"
+    },
+    "N": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "W": {
+      "item": "incursion_mod:living_worldwood"
+    }
+  },
+  "result": {
+    "id": "incursion_mod:stormaxe",
+    "count": 1
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "item.incursion_mod.mjolnir": "Mjolnir",
+  "item.incursion_mod.balance_gauntlet": "Balance Gauntlet",
+  "item.incursion_mod.stormaxe": "Stormaxe",
+  "item.incursion_mod.core_bomb": "Core Bomb",
+  "item.incursion_mod.escape_pod": "Escape Pod",
+  "item.incursion_mod.concord_cell": "Concord Cell",
+  "item.incursion_mod.anchor_cell": "Anchor Cell",
+  "item.incursion_mod.uru_ingot": "Uru Ingot",
+  "item.incursion_mod.heart_of_storm": "Heart of the Storm",
+  "item.incursion_mod.living_worldwood": "Living Worldwood",
+  "item.incursion_mod.field_guide": "Incursion Field Guide",
+  "block.incursion_mod.core_altar": "Earth Core Altar",
+  "block.incursion_mod.concord_terminal": "Concord Terminal",
+  "block.incursion_mod.anchor_pylon": "Anchor Pylon",
+  "item.incursion_mod.verdant_shard": "Verdant Shard",
+  "item.incursion_mod.cinder_shard": "Cinder Shard",
+  "item.incursion_mod.tidal_shard": "Tidal Shard",
+  "item.incursion_mod.grove_shard": "Grove Shard",
+  "item.incursion_mod.frost_shard": "Frost Shard",
+  "item.incursion_mod.forge_shard": "Forge Shard",
+  "generator.incursion_mod.incursion": "Incursion Mod"
+}
