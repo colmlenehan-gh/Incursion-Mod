@@ -50,4 +50,33 @@ public final class IncursionGameTests implements FabricGameTest {
  /** Loads an actual generated spawn chunk from each Earth; not a concurrent-player benchmark. */
  @GameTest(template=FabricGameTest.EMPTY_STRUCTURE,timeoutTicks=300)
  public void fifteenEarthChunkSmoke(GameTestHelper h){long start=System.nanoTime();for(int n=1;n<=15;n++){var world=h.getLevel().getServer().getLevel(IncursionMod.key("earth_"+n));h.assertTrue(world!=null,"Missing Earth "+n);var chunk=world.getChunk(0,0);h.assertTrue(chunk!=null,"Chunk not generated on Earth "+n);}IncursionMod.LOG.info("15-Earth spawn chunk smoke completed in {} ms",(System.nanoTime()-start)/1000000);h.succeed();}
+
+ @GameTest(template=FabricGameTest.EMPTY_STRUCTURE,timeoutTicks=100)
+ public void crossplayDataPackSmoke(GameTestHelper h){
+  if(!"1".equals(System.getenv("INCX_DATAPACK_TEST"))){h.succeed();return;}
+  var server=h.getLevel().getServer();
+  long count=0;for(var id:server.getFunctions().getFunctionNames())if(id.getNamespace().equals("incx"))count++;
+  h.assertTrue(count>=924,"Crossplay function parsing incomplete: "+count);
+  var source=server.createCommandSourceStack().withSuppressedOutput();
+  var commands=server.getCommands();
+  commands.performPrefixedCommand(source,"function incx:load");
+  var board=server.getScoreboard();var obj=board.getObjective("incx_g");
+  h.assertTrue(obj!=null,"Missing crossplay state objective");
+  java.util.function.Function<String,net.minecraft.world.scores.ScoreAccess> score=n->board.getOrCreatePlayerScore(net.minecraft.world.scores.ScoreHolder.forNameOnly(n),obj);
+  commands.performPrefixedCommand(source,"function incx:host/reset_state");
+  commands.performPrefixedCommand(source,"function incx:host/setup_15");
+  h.assertTrue(score.apply("#earths").get()==15,"Host setup failed");
+  commands.performPrefixedCommand(source,"function incx:host/test_timer");
+  h.assertTrue(score.apply("#duration").get()==300,"Test timer not set");
+  score.apply("#phase").set(1);
+  commands.performPrefixedCommand(source,"function incx:host/incursion");
+  h.assertTrue(score.apply("#phase").get()==2&&score.apply("#left").get()==300,"Countdown did not start");
+  commands.performPrefixedCommand(source,"function incx:host/midpoint");
+  h.assertTrue(score.apply("#phase").get()==3&&score.apply("#left").get()==150,"Midpoint transition failed");
+  commands.performPrefixedCommand(source,"function incx:host/resolve");
+  h.assertTrue(score.apply("#phase").get()==4,"Resolution did not finish");
+  commands.performPrefixedCommand(source,"function incx:host/reset_state");
+  h.assertTrue(score.apply("#phase").get()==0,"Reset failed");
+  h.succeed();
+ }
 }

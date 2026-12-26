@@ -28,3 +28,8 @@ loom.runs {
 }
 
 jar { from("LICENSE") }
+
+// Test-only resource overlay. Never publish this mixed Java/datapack build.
+if (System.getenv('INCX_DATAPACK_TEST') == '1') {
+ sourceSets.main.resources.srcDir('compat/incursion-crossplay')
+}

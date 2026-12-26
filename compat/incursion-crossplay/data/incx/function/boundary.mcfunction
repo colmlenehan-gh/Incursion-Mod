@@ -1,0 +1,16 @@
+execute if dimension minecraft:overworld if score @s incx_loc matches 1 positioned 10000 80 10000 unless entity @s[distance=..2400] run function incx:warp/earth_1
+execute if dimension minecraft:overworld if score @s incx_loc matches 2 positioned 20000 80 10000 unless entity @s[distance=..2400] run function incx:warp/earth_2
+execute if dimension minecraft:overworld if score @s incx_loc matches 3 positioned 30000 80 10000 unless entity @s[distance=..2400] run function incx:warp/earth_3
+execute if dimension minecraft:overworld if score @s incx_loc matches 4 positioned 40000 80 10000 unless entity @s[distance=..2400] run function incx:warp/earth_4
+execute if dimension minecraft:overworld if score @s incx_loc matches 5 positioned 50000 80 10000 unless entity @s[distance=..2400] run function incx:warp/earth_5
+execute if dimension minecraft:overworld if score @s incx_loc matches 6 positioned 60000 80 10000 unless entity @s[distance=..2400] run function incx:warp/earth_6
+execute if dimension minecraft:overworld if score @s incx_loc matches 7 positioned 70000 80 10000 unless entity @s[distance=..2400] run function incx:warp/earth_7
+execute if dimension minecraft:overworld if score @s incx_loc matches 8 positioned 80000 80 10000 unless entity @s[distance=..2400] run function incx:warp/earth_8
+execute if dimension minecraft:overworld if score @s incx_loc matches 9 positioned 90000 80 10000 unless entity @s[distance=..2400] run function incx:warp/earth_9
+execute if dimension minecraft:overworld if score @s incx_loc matches 10 positioned 100000 80 10000 unless entity @s[distance=..2400] run function incx:warp/earth_10
+execute if dimension minecraft:overworld if score @s incx_loc matches 11 positioned 110000 80 10000 unless entity @s[distance=..2400] run function incx:warp/earth_11
+execute if dimension minecraft:overworld if score @s incx_loc matches 12 positioned 120000 80 10000 unless entity @s[distance=..2400] run function incx:warp/earth_12
+execute if dimension minecraft:overworld if score @s incx_loc matches 13 positioned 130000 80 10000 unless entity @s[distance=..2400] run function incx:warp/earth_13
+execute if dimension minecraft:overworld if score @s incx_loc matches 14 positioned 140000 80 10000 unless entity @s[distance=..2400] run function incx:warp/earth_14
+execute if dimension minecraft:overworld if score @s incx_loc matches 15 positioned 150000 80 10000 unless entity @s[distance=..2400] run function incx:warp/earth_15
+execute if dimension minecraft:overworld if score @s incx_loc matches 0 positioned 0 80 10000 unless entity @s[distance=..2400] run function incx:warp/space

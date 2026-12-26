@@ -1,0 +1,17 @@
+execute unless score #phase incx_g matches 2..3 run return fail
+execute unless score @s incx_vote matches 10..17 run return fail
+execute if score @s incx_earth matches 1 run function incx:vote/earth_1
+execute if score @s incx_earth matches 2 run function incx:vote/earth_2
+execute if score @s incx_earth matches 3 run function incx:vote/earth_3
+execute if score @s incx_earth matches 4 run function incx:vote/earth_4
+execute if score @s incx_earth matches 5 run function incx:vote/earth_5
+execute if score @s incx_earth matches 6 run function incx:vote/earth_6
+execute if score @s incx_earth matches 7 run function incx:vote/earth_7
+execute if score @s incx_earth matches 8 run function incx:vote/earth_8
+execute if score @s incx_earth matches 9 run function incx:vote/earth_9
+execute if score @s incx_earth matches 10 run function incx:vote/earth_10
+execute if score @s incx_earth matches 11 run function incx:vote/earth_11
+execute if score @s incx_earth matches 12 run function incx:vote/earth_12
+execute if score @s incx_earth matches 13 run function incx:vote/earth_13
+execute if score @s incx_earth matches 14 run function incx:vote/earth_14
+execute if score @s incx_earth matches 15 run function incx:vote/earth_15

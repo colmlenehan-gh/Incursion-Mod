@@ -1,7 +1,7 @@
 name: Incursion development verification
 on:
   push:
-    branches: [development-v0.2, release-candidate-1.0]
+    branches: [development-v0.2, release-candidate-1.0, crossplay-hosting]
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,11 +17,18 @@ jobs:
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
       - run: ./gradlew generateIncursionResources clean build runGameTestServer --warning-mode all
+        env:
+          INCX_DATAPACK_TEST: ${{ github.ref_name == 'crossplay-hosting' && '1' || '0' }}
       - run: git diff --exit-code -- src/main/resources
+      - uses: actions/upload-artifact@v4
+        if: github.ref_name != 'crossplay-hosting'
+        with:
+          name: incursion-build
+          path: build/libs/*.jar
       - uses: actions/upload-artifact@v4
         with:
           name: incursion-verification
           path: |
-            build/libs/*.jar
+            artifacts/crossplay/*
             build/test-results/test/*.xml
             run/gametest/reports/*.xml

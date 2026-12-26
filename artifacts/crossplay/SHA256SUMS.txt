@@ -1,0 +1,2 @@
+309147ad0afa1842c76be4190eecc92d6927b4637eb04fcb1cc360d565ff2200  Incursion-Crossplay-1.0-preview.zip
+6bd53e7b48d07ab87767f9b6033984a9ca0d246c8fd82a9fa29467fcfffe20ec  Incursion-Essential-1.0-rc.1.mrpack

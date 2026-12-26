@@ -1,0 +1,15 @@
+execute if score @s incx_earth matches 1 if score @s incx_loc matches 1 if score #e1 incx_core matches 1.. run function incx:disarm/earth_1
+execute if score @s incx_earth matches 2 if score @s incx_loc matches 2 if score #e2 incx_core matches 1.. run function incx:disarm/earth_2
+execute if score @s incx_earth matches 3 if score @s incx_loc matches 3 if score #e3 incx_core matches 1.. run function incx:disarm/earth_3
+execute if score @s incx_earth matches 4 if score @s incx_loc matches 4 if score #e4 incx_core matches 1.. run function incx:disarm/earth_4
+execute if score @s incx_earth matches 5 if score @s incx_loc matches 5 if score #e5 incx_core matches 1.. run function incx:disarm/earth_5
+execute if score @s incx_earth matches 6 if score @s incx_loc matches 6 if score #e6 incx_core matches 1.. run function incx:disarm/earth_6
+execute if score @s incx_earth matches 7 if score @s incx_loc matches 7 if score #e7 incx_core matches 1.. run function incx:disarm/earth_7
+execute if score @s incx_earth matches 8 if score @s incx_loc matches 8 if score #e8 incx_core matches 1.. run function incx:disarm/earth_8
+execute if score @s incx_earth matches 9 if score @s incx_loc matches 9 if score #e9 incx_core matches 1.. run function incx:disarm/earth_9
+execute if score @s incx_earth matches 10 if score @s incx_loc matches 10 if score #e10 incx_core matches 1.. run function incx:disarm/earth_10
+execute if score @s incx_earth matches 11 if score @s incx_loc matches 11 if score #e11 incx_core matches 1.. run function incx:disarm/earth_11
+execute if score @s incx_earth matches 12 if score @s incx_loc matches 12 if score #e12 incx_core matches 1.. run function incx:disarm/earth_12
+execute if score @s incx_earth matches 13 if score @s incx_loc matches 13 if score #e13 incx_core matches 1.. run function incx:disarm/earth_13
+execute if score @s incx_earth matches 14 if score @s incx_loc matches 14 if score #e14 incx_core matches 1.. run function incx:disarm/earth_14
+execute if score @s incx_earth matches 15 if score @s incx_loc matches 15 if score #e15 incx_core matches 1.. run function incx:disarm/earth_15
