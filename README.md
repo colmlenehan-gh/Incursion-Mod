@@ -2,7 +2,7 @@
 **Private development preview — 0.1.0-alpha.1**  
 Minecraft Java **1.21.1** • **Fabric Loader 0.16.14+** • **Fabric API 0.116.6+1.21.1** • Java 21.
 
-Create a new Modrinth App instance, choose Fabric and Minecraft 1.21.1, add Fabric API for 1.21.1, then place the provided Incursion Mod JAR in the instance's `mods` folder. For multiplayer, copy the identical JAR and API into a fresh matching Fabric dedicated server’s mods folder. Do not mix with an existing world without a backup: 19 dimensions and irreversible fictional in-game death/destruction rules are added. Keep this preview private.
+**Easy installation:** import the accompanying Incursion Mod .mrpack into the Modrinth App. It includes the unmodified official Fabric API and the mod JAR for private use. Alternatively, create a new Modrinth App instance, choose Fabric and Minecraft 1.21.1, add Fabric API for 1.21.1, then place the provided Incursion Mod JAR in the instance's `mods` folder. For multiplayer, copy the identical JAR and API into a fresh matching Fabric dedicated server’s mods folder. Do not mix with an existing world without a backup: 19 dimensions and irreversible fictional in-game death/destruction rules are added. Keep this preview private.
 
 ### Host guide
 1. Create a fresh world using the **Incursion Mod world preset**. On a dedicated server set `level-type=incursion_mod:incursion` in server.properties before first startup. Invite at least 3 players (everyone must install the same mod). Lobby is the vanilla Overworld.

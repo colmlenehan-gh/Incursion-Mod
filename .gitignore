@@ -4,3 +4,4 @@ run/
 toolchain/
 .gradle-home/
 *.log
+delivery/
