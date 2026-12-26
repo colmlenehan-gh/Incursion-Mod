@@ -1,0 +1,12 @@
+particle minecraft:end_rod ~6.0 ~18.0 ~-16 0 0 0 0 1 force @s
+particle minecraft:end_rod ~5.2 ~21.0 ~-16 0 0 0 0 1 force @s
+particle minecraft:end_rod ~3.0 ~23.2 ~-16 0 0 0 0 1 force @s
+particle minecraft:end_rod ~0.0 ~24.0 ~-16 0 0 0 0 1 force @s
+particle minecraft:end_rod ~-3.0 ~23.2 ~-16 0 0 0 0 1 force @s
+particle minecraft:end_rod ~-5.2 ~21.0 ~-16 0 0 0 0 1 force @s
+particle minecraft:end_rod ~-6.0 ~18.0 ~-16 0 0 0 0 1 force @s
+particle minecraft:end_rod ~-5.2 ~15.0 ~-16 0 0 0 0 1 force @s
+particle minecraft:end_rod ~-3.0 ~12.8 ~-16 0 0 0 0 1 force @s
+particle minecraft:end_rod ~-0.0 ~12.0 ~-16 0 0 0 0 1 force @s
+particle minecraft:end_rod ~3.0 ~12.8 ~-16 0 0 0 0 1 force @s
+particle minecraft:end_rod ~5.2 ~15.0 ~-16 0 0 0 0 1 force @s

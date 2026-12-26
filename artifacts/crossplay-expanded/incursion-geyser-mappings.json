@@ -1,0 +1,109 @@
+{
+  "format_version": 2,
+  "items": {
+    "minecraft:mace": [
+      {
+        "type": "legacy",
+        "custom_model_data": 780001,
+        "bedrock_identifier": "incx:mjolnir",
+        "display_name": "Mjolnir",
+        "bedrock_options": {
+          "icon": "incx_mjolnir",
+          "display_handheld": true
+        }
+      }
+    ],
+    "minecraft:netherite_axe": [
+      {
+        "type": "legacy",
+        "custom_model_data": 780002,
+        "bedrock_identifier": "incx:stormaxe",
+        "display_name": "Stormaxe",
+        "bedrock_options": {
+          "icon": "incx_stormaxe",
+          "display_handheld": true
+        }
+      }
+    ],
+    "minecraft:gold_ingot": [
+      {
+        "type": "legacy",
+        "custom_model_data": 780003,
+        "bedrock_identifier": "incx:balance_gauntlet",
+        "display_name": "Balance Gauntlet",
+        "bedrock_options": {
+          "icon": "incx_balance_gauntlet",
+          "display_handheld": false
+        }
+      },
+      {
+        "type": "legacy",
+        "custom_model_data": 780004,
+        "bedrock_identifier": "incx:balance_gauntlet_active",
+        "display_name": "Balance Gauntlet \u00b7 Stones",
+        "bedrock_options": {
+          "icon": "incx_balance_gauntlet_active",
+          "display_handheld": false
+        }
+      },
+      {
+        "type": "legacy",
+        "custom_model_data": 780005,
+        "bedrock_identifier": "incx:balance_gauntlet_cracked",
+        "display_name": "Cracked Balance Gauntlet",
+        "bedrock_options": {
+          "icon": "incx_balance_gauntlet_cracked",
+          "display_handheld": false
+        }
+      }
+    ],
+    "minecraft:compass": [
+      {
+        "type": "legacy",
+        "custom_model_data": 780006,
+        "bedrock_identifier": "incx:titan_scanner",
+        "display_name": "Titan Scanner",
+        "bedrock_options": {
+          "icon": "incx_titan_scanner",
+          "display_handheld": false
+        }
+      }
+    ],
+    "minecraft:iron_ingot": [
+      {
+        "type": "legacy",
+        "custom_model_data": 780007,
+        "bedrock_identifier": "incx:uru_ingot",
+        "display_name": "Uru Ingot",
+        "bedrock_options": {
+          "icon": "incx_uru_ingot",
+          "display_handheld": false
+        }
+      }
+    ],
+    "minecraft:amethyst_shard": [
+      {
+        "type": "legacy",
+        "custom_model_data": 780008,
+        "bedrock_identifier": "incx:heart_of_storm",
+        "display_name": "Heart of the Storm",
+        "bedrock_options": {
+          "icon": "incx_heart_of_storm",
+          "display_handheld": false
+        }
+      }
+    ],
+    "minecraft:oak_log": [
+      {
+        "type": "legacy",
+        "custom_model_data": 780009,
+        "bedrock_identifier": "incx:living_worldwood",
+        "display_name": "Living Worldwood",
+        "bedrock_options": {
+          "icon": "incx_living_worldwood",
+          "display_handheld": false
+        }
+      }
+    ]
+  }
+}

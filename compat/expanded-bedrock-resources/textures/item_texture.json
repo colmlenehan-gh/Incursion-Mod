@@ -1,0 +1,33 @@
+{
+  "resource_pack_name": "Incursion Expanded",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "incx_mjolnir": {
+      "textures": "textures/items/mjolnir"
+    },
+    "incx_stormaxe": {
+      "textures": "textures/items/stormaxe"
+    },
+    "incx_balance_gauntlet": {
+      "textures": "textures/items/balance_gauntlet"
+    },
+    "incx_balance_gauntlet_active": {
+      "textures": "textures/items/balance_gauntlet_active"
+    },
+    "incx_balance_gauntlet_cracked": {
+      "textures": "textures/items/balance_gauntlet_cracked"
+    },
+    "incx_titan_scanner": {
+      "textures": "textures/items/titan_scanner"
+    },
+    "incx_uru_ingot": {
+      "textures": "textures/items/uru_ingot"
+    },
+    "incx_heart_of_storm": {
+      "textures": "textures/items/heart_of_storm"
+    },
+    "incx_living_worldwood": {
+      "textures": "textures/items/living_worldwood"
+    }
+  }
+}

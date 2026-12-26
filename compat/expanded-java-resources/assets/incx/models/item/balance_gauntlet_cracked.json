@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "incx:item/balance_gauntlet_cracked"
+  }
+}

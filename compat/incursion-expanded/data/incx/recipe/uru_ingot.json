@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "IAI",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    }
+  },
+  "result": {
+    "id": "minecraft:iron_ingot",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "incx_relic": "uru_ingot"
+      },
+      "minecraft:custom_model_data": 780007,
+      "minecraft:custom_name": "{\"text\": \"Uru Ingot\", \"italic\": false}",
+      "minecraft:max_stack_size": 1
+    }
+  }
+}

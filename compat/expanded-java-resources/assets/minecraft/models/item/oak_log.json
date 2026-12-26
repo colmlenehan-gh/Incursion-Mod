@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/oak_log",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 780009
+      },
+      "model": "incx:item/living_worldwood"
+    }
+  ]
+}

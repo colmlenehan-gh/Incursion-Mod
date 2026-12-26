@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " R ",
+    "RIR",
+    " R "
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:compass"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "id": "minecraft:compass",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "incx_relic": "titan_scanner"
+      },
+      "minecraft:custom_model_data": 780006,
+      "minecraft:custom_name": "{\"text\": \"Titan Scanner\", \"italic\": false}",
+      "minecraft:max_stack_size": 1
+    }
+  }
+}

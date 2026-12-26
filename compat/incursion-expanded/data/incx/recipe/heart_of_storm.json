@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " I ",
+    "IRI",
+    " I "
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "id": "minecraft:amethyst_shard",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "incx_relic": "heart_of_storm"
+      },
+      "minecraft:custom_model_data": 780008,
+      "minecraft:custom_name": "{\"text\": \"Heart of the Storm\", \"italic\": false}",
+      "minecraft:max_stack_size": 1
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Incursion Crossplay art",
+    "description": "Original Incursion relic textures for Bedrock Geyser mappings",
+    "uuid": "42dc071a-3104-58dd-aeba-5ba15e2ae0cf",
+    "version": [
+      1,
+      1,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "f248b71d-feab-587c-af0f-c113654fbfa5",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    }
+  ]
+}
