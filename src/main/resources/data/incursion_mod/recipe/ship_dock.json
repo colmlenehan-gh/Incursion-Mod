@@ -2,23 +2,23 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    " N ",
-    "IDI",
-    " N "
+    "OSO",
+    "SCS",
+    "OSO"
   ],
   "key": {
-    "N": {
-      "item": "minecraft:netherite_scrap"
+    "O": {
+      "item": "minecraft:obsidian"
     },
-    "I": {
+    "S": {
       "item": "minecraft:iron_ingot"
     },
-    "D": {
-      "item": "minecraft:diamond"
+    "C": {
+      "item": "minecraft:iron_block"
     }
   },
   "result": {
-    "id": "incursion_mod:uru_ingot",
+    "id": "incursion_mod:ship_dock",
     "count": 1
   }
 }

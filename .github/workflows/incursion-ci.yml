@@ -1,7 +1,7 @@
 name: Incursion development verification
 on:
   push:
-    branches: [development-v0.2]
+    branches: [development-v0.2, release-candidate-1.0]
   workflow_dispatch:
 permissions:
   contents: read

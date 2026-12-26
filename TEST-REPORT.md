@@ -17,3 +17,7 @@ Evidence:
 
 JAR SHA-256: 1cccfe4779c65dacd552ebd1fdf6397ae7a37c54361d54ad57983cbffa651c13
 Modrinth App import pack SHA-256: d9a5a69f9db98aee2d5a974ab0b4933708548900ecb7202a4f76a43d6ed67314
+
+## Candidate verification
+
+See [test-evidence/v1.0-rc.1](test-evidence/v1.0-rc.1) for the actual candidate results. The historical reports below are for earlier versions only.

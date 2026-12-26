@@ -1,5 +1,5 @@
 plugins { id 'fabric-loom' version '1.9.2'; id 'maven-publish' }
-version = '0.2.0-alpha.1'
+version = '1.0.0-rc.1'
 group = 'dev.incursion'
 base { archivesName = 'Incursion-Mod' }
 repositories { mavenCentral() }

@@ -26,5 +26,38 @@
         ]
       }
     }
+  },
+  "rewards": {
+    "recipes": [
+      "incursion_mod:anchor_cell",
+      "incursion_mod:anchor_pylon",
+      "incursion_mod:ark_dock",
+      "incursion_mod:ark_kit",
+      "incursion_mod:banishment_key",
+      "incursion_mod:bargain_altar",
+      "incursion_mod:bargain_seal",
+      "incursion_mod:concord_cell",
+      "incursion_mod:concord_terminal",
+      "incursion_mod:concord_trade",
+      "incursion_mod:core_bomb",
+      "incursion_mod:escape_pod",
+      "incursion_mod:exile_gate",
+      "incursion_mod:field_guide",
+      "incursion_mod:fuel_cell",
+      "incursion_mod:living_worldwood",
+      "incursion_mod:merger_crystal",
+      "incursion_mod:merger_pylon",
+      "incursion_mod:meteor_silo",
+      "incursion_mod:missile_token",
+      "incursion_mod:oxygen_canister",
+      "incursion_mod:project_cell",
+      "incursion_mod:project_terminal",
+      "incursion_mod:shield_cell",
+      "incursion_mod:shield_terminal",
+      "incursion_mod:ship_dock",
+      "incursion_mod:ship_drive",
+      "incursion_mod:stormaxe",
+      "incursion_mod:titan_scanner"
+    ]
   }
 }

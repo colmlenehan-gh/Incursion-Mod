@@ -1,0 +1,11 @@
+[17:28:08] [Server thread/INFO] (incursion_mod) Incursion Mod ready: 19 custom dimensions present
+[17:28:26] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 18078ms or 361 ticks behind
+[17:28:53] [Server thread/INFO] (incursion_mod) 15-Earth spawn chunk smoke completed in 26182 ms
+[17:28:54] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 72 at (-8.5, 75.0, 0.5)
+[17:28:54] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 73 at (-7.5, 75.0, 1.5)
+[17:28:54] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 74 at (-6.5, 76.0, 6.5)
+[17:28:55] [Server thread/INFO] (Minecraft) ========= 7 GAME TESTS COMPLETE IN 46.23 s ======================
+[17:28:55] [Server thread/INFO] (Minecraft) All 7 required tests passed :)
+[17:29:12] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+BUILD SUCCESSFUL in 3m 9s
+15 actionable tasks: 12 executed, 3 up-to-date

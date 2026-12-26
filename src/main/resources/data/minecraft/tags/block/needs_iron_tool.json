@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "incursion_mod:uru_ore",
+    "incursion_mod:verdant_ore",
+    "incursion_mod:cinder_ore",
+    "incursion_mod:tidal_ore",
+    "incursion_mod:grove_ore",
+    "incursion_mod:frost_ore",
+    "incursion_mod:forge_ore"
+  ]
+}

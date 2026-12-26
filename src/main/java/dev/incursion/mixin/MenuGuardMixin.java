@@ -16,8 +16,8 @@ public abstract class MenuGuardMixin {
   AbstractContainerMenu menu=(AbstractContainerMenu)(Object)this;
   ItemStack st=slot>=0&&slot<menu.slots.size()?menu.slots.get(slot).getItem():ItemStack.EMPTY;
   ItemStack carried=menu.getCarried();
-  boolean soul=IncursionMod.soulbound(sp,st)||IncursionMod.soulbound(sp,carried);
+  boolean soul=IncursionMod.soulbound(sp,st)||IncursionMod.soulbound(sp,carried);boolean swappedUnworthy=type==ClickType.SWAP&&button>=0&&button<sp.getInventory().getContainerSize()&&IncursionMod.unworthy(sp,sp.getInventory().getItem(button));
   if(type==ClickType.SWAP&&button>=0&&button<sp.getInventory().getContainerSize())soul|=IncursionMod.soulbound(sp,sp.getInventory().getItem(button));
-  if((slot>=0&&slot<menu.slots.size()&&menu.slots.get(slot) instanceof ResultSlot&&!IncursionMod.canCraftStormaxe(sp,st))||(soul&&(!(menu instanceof InventoryMenu)||type==ClickType.THROW||slot<0))||IncursionMod.unworthy(sp,st)||IncursionMod.unworthy(sp,carried)){ci.cancel();menu.broadcastFullState();}
+  if((slot>=0&&slot<menu.slots.size()&&menu.slots.get(slot) instanceof ResultSlot&&!IncursionMod.canCraftStormaxe(sp,st))||(soul&&(!(menu instanceof InventoryMenu)||type==ClickType.THROW||slot<0))||swappedUnworthy||IncursionMod.unworthy(sp,st)||IncursionMod.unworthy(sp,carried)){ci.cancel();menu.broadcastFullState();}
  }
 }

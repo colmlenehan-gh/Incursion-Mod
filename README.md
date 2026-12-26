@@ -1,31 +1,59 @@
 # Incursion Mod
-**Development branch — 0.2.0-alpha.1** (see [new mechanics and limitations](DEVELOPMENT-V02.md); artifacts include the original alpha and the new development preview under artifacts/v0.2)
-Minecraft Java **1.21.1** • **Fabric Loader 0.16.14+** • **Fabric API 0.116.6+1.21.1** • Java 21.
 
-**Easy installation:** import the accompanying Incursion Mod .mrpack into the Modrinth App. It includes the unmodified official Fabric API and the mod JAR for private use. Alternatively, create a new Modrinth App instance, choose Fabric and Minecraft 1.21.1, add Fabric API for 1.21.1, then place the provided Incursion Mod JAR in the instance's `mods` folder. For multiplayer, copy the identical JAR and API into a fresh matching Fabric dedicated server’s mods folder. Do not mix with an existing world without a backup: 19 dimensions and irreversible fictional in-game death/destruction rules are added. Use this development preview locally; no public Modrinth listing has been submitted.
+**1.0.0-rc.1 release candidate • Minecraft Java 1.21.1 • Fabric 0.16.14 • Fabric API 0.116.6+1.21.1 • Java 21**
 
-### Host guide
-1. Create a fresh world using the **Incursion Mod world preset**. On a dedicated server set `level-type=incursion_mod:incursion` in server.properties before first startup. Invite at least 3 players (everyone must install the same mod). Lobby is the vanilla Overworld.
-2. As op level 2, run `/incursion admin` for the chest-style host panel. Configure settings there or `/incursion admin setup 3 60 20 120` (Earths, total cap, cap per Earth, seconds).
-3. `/incursion admin start` randomly distributes players and assigns 3 roles. Do not use global vanilla player list/chat to reveal secret roles. `/incursion admin contact` unlocks summit; players can use `/incursion summit` and `/incursion home` when their home is still their location.
-4. `/incursion admin incursion 120` begins a two-minute test countdown. Omit seconds to use configured season length. `pause`, `resume`, `adjust <seconds>`, `midpoint`, `resolve` are subcommands of `/incursion admin`.
-5. For a test world only, `/incursion admin testgrant` supplies the admin with plan components. `/incursion admin honour <amount>` adjusts your own score for testing. Both require op level 2.
-6. Starting a new incursion from post-incursion preserves citizen deaths and Earth statuses. To reset the season safely, stop the server and back up the entire world; use a **new world**. No destructive reset command provided.
-7. Save data lives at `<world>/data/incursion_mod-season.json`; don't edit it during a running season. Configuration at `config/incursion_mod.json`, with default seven-day countdown. Do not share the season data file with players; secret identities and honour are stored there.
+A multiplayer survival season across independent themed Earth dimensions. Build civilisations, negotiate, prepare for collision, and decide the fate of the surviving worlds.
 
-### Player guide
-- `/incursion` opens guide; `/incursion map` shows Earth identities/status; `/incursion status` and `/incursion role` show status and your private role. `/incursion earthchat <message>` sends to your Earth.
-- Build in assigned Earth; its central altar at X=0, Z=0 is protected. Right-click it with amethyst shards to attune your Earth resource (60s cooldown). Trade at summit.
-- **Ashen Tyrant:** secret Titan identity delivered privately. After midpoint, cross-Earth travel is unlocked and a Nether Star completes the Throneworld ritual via `/incursion ritual`. If no prevention plan succeeds and you survive, the ritual creates a basic playable Throneworld destination.
-- **Secret Titan:** hidden damage reduction before snap, attack boost and resistance; soulbound gauntlet before midpoint. At midpoint, right-click gauntlet for target chooser, or `/incursion snap <earth>`. Half the living assigned population is selected at random, excluding yourself and Thor; the result is public and permanent. One snap per incursion.
-- **Thor:** public role; Mjolnir grants weapon flight, magic spark attack on right click, stat boosts. Craft the Stormaxe via the visible shaped recipe (only Thor may craft it once per season). Worthiness is hidden; worthy citizens can pick up Mjolnir. Help nearby hungry citizens with bread via `/incursion aid <username>`; killing citizens lowers honour. During the midpoint prayer window, outdoors, use `/incursion pray` for judgement. An Allfather grant allows dimensional travel and stronger attacks. There is no full channelled prayer yet. 
-- **Core Bomb:** craft it, then use an Escape Pod to travel to another Earth with `/incursion travel <earth>`, or launch and land using the commands below. After midpoint use Core Bomb on its protected central Core Altar. The 30-second arm timer is announced to all. Defenders within 6 blocks of the core can use `/incursion disarm`. If not disarmed, that Earth is logically destroyed and players there are permanent spectators; terrain near the loaded spawn is scarred in bounded tick batches. No real-world mechanics: this is a fictional Minecraft resource/item system.
-- **Escape:** craft Escape Pods. Right-click or `/incursion escape` to consume one and launch into Space. Each Earth has a limited number of seats (default 4 per incursion); your oxygen starts at 180 seconds. Land on a non-destroyed Earth via `/incursion land <earth>`. Refugees retain original citizenship in this build. Space is a flat survival area, not real flight physics.
-- **Concord / Anchor:** citizens propose `/incursion propose concord 0` or `/incursion propose anchor 0`; vote with `/incursion vote <id> true` or false. A majority of all eligible living citizens must vote yes before the 60s vote expires. Craft the matching terminal or pylon, place it on your own Earth, then right-click with corresponding cell. Once every surviving Earth has the same plan active, impact resolves to Harmony. The cheaper Concord Cell recipe uses 3 distinct theme shards. There is no timing minigame or ongoing tether maintenance in this version.
-- After midpoint, deaths are permanent. If the countdown reaches zero, the server resolves the plan outcome. Surviving citizens can travel post-incursion unless target Earth is destroyed/exiled. No irreversible real-world actions are taken.
+**Status:** development release candidate, not a fully accepted 1.0. [Candidate guide and release gates](RELEASE-CANDIDATE.md). The earlier [0.2 checkpoint](DEVELOPMENT-V02.md) and its verified artifacts remain available. No public Modrinth listing is planned.
 
-### Build
-Install JDK 21, run `./gradlew clean build` (Windows: `gradlew.bat clean build`). Artifact `build/libs/Incursion-Mod-0.2.0-alpha.1.jar`. Sources JAR is separate and is not a playable mod. Run `./gradlew generateIncursionResources test` to regenerate the original art/data and unit tests. Run `./gradlew runGameTestServer` for Fabric’s isolated headless GameTest harness. Source intentionally excludes toolchain caches and Minecraft binaries. See RESEARCH.md, TODO.md, TEST-REPORT.md.
+## Install
 
-### Safety and compatibility
-Test in a new disposable world. No network telemetry, no external services, original procedural pixel art / Minecraft built-in sound event identifiers. Development prototype. The public Modrinth site currently forbids primarily AI-generated projects; this is intended only for the Modrinth App local instance, not listing/submission.
+1. Download the matching `.mrpack` from the candidate artifact directory and import it into the Modrinth App. It includes the Incursion JAR and official Fabric API.
+2. Create a **fresh** world using the **Incursion Mod** world preset. Do not mix earlier versions or reuse an important world without a backup.
+3. Dedicated servers: install Fabric Loader 0.16.14 and place the Incursion JAR plus Fabric API in `mods`. Set `level-type=incursion_mod:incursion` in server.properties before creating your world. All peers must use the exact same version.
+4. Invite at least three players. The vanilla Overworld is the lobby.
+
+## Host quick start
+
+As server operator (permission level 2):
+
+- `/incursion admin`: host panel.
+- `/incursion admin setup 3 6 2 300`: three Earths, six total seats, two citizens maximum per Earth, five-minute test countdown. Default configuration is 3 Earths, 60 total, 20 per Earth, seven real days.
+- `/incursion admin difficulty normal`: lobby difficulty.
+- `/incursion admin start`: evenly distribute logged-in players, assign three distinct roles.
+- `/incursion admin contact`: first contact; otherwise the configured delay applies.
+- `/incursion admin incursion 300`: start countdown.
+- `/incursion admin pause`, `resume`, `adjust <seconds>`, `midpoint`, `resolve`: control the season.
+- `/incursion admin testgrant`: test-only supplies. `/incursion admin honour <amount>`: test-only adjustment.
+- `/incursion admin snapshot`: save the season state separately from terrain. `/incursion admin reset RESET_STATE` and `restore <file> RESTORE_STATE` require all players offline; they affect only state, not terrain. Always use whole-world backups if you want to restore chunks.
+- `/incursion admin replace <tyrant|titan|thor> <username>`: substitute a living citizen. `/incursion admin trial <execute|jail>`: apply a passed trial vote.
+
+The configuration file is `config/incursion_mod.json`, with Earth count, player caps, duration, tech research, role balances, project timers, ship capacities and other options. On the host, keep `<world>/data/incursion_mod-season.json` private because it contains secret identities and honour. Never edit it while the server is running.
+
+## Player quick start
+
+- `/incursion` and `/incursion guide`: handbook and menus.
+- Press **M** for the public Earth map; `/incursion map` also opens a server-side map.
+- `/incursion role`: private role. `/incursion status`: season and worlds.
+- `/incursion tech`: research and advance your Earth's era at the home core.
+- `/incursion propose <type> <targetEarth>` and `/incursion vote <id> true|false`: majority voting. Use 0 for projects targeting your own Earth.
+- `/incursion blueprint <concord|anchor|missile|ark|merger|banishment|bargain|shield|ship>`: exact build pattern for each multiblock.
+- `/incursion project <missile|ark|merger|banishment|bargain> <target>`, `/incursion projects`, `/incursion cancelproject <id>`: project controls. The five plans have distinct items, structures and effects.
+- `/incursion align`: synchronized Concord pulse after vote, structure and charge.
+- `/incursion ship`: fleet menu. See the [candidate guide](RELEASE-CANDIDATE.md) for supplies, invitations, boarding, travel and landing.
+- `/incursion elect <username>`, `/incursion treasury`, `/incursion summit`, `/incursion earthchat <message>`: governance and communication.
+- `/incursion archive`: season history after impact.
+- Thor may `/incursion storm true|false`, `bless`, `protect`, `pray`, `recall`; crouch-right-click relic to throw. The Titan may snap once after midpoint using the genuine gauntlet. The Tyrant can seize charged infrastructure, raise a ward, sign a bargain and conduct the ritual after midpoint.
+- Midpoint enables permanent spectator death. Seek evacuation, cooperation or protection before impact. Role secrecy is best-effort; do not reveal private data outside the game.
+
+## Build and verification
+
+With Java 21, internet access and Python 3:
+
+```sh
+./gradlew generateIncursionResources clean build runGameTestServer
+```
+
+The playable artifact is `build/libs/Incursion-Mod-1.0.0-rc.1.jar`; the sources JAR is not a mod. Automated tests include model unit tests and the official headless Fabric GameTest harness. See the candidate's test evidence for the actual results, warnings and limitations. Do not interpret embedded test players as real human clients.
+
+MIT licence; original procedural game art and vanilla material references. No telemetry or external services in the mod.

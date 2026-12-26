@@ -11,7 +11,7 @@ def png(p,w,h,f):
  def chunk(t,x):return struct.pack('>I',len(x))+t+x+struct.pack('>I',zlib.crc32(t+x)&0xffffffff)
  px=b''.join(b'\0'+b''.join(bytes(f(x,y)) for x in range(w)) for y in range(h))
  p.write_bytes(b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',w,h,8,6,0,0,0))+chunk(b'IDAT',zlib.compress(px))+chunk(b'IEND',b''))
-items={'mjolnir':('Mjolnir',(164,188,213)), 'balance_gauntlet':('Balance Gauntlet',(220,153,43)), 'stormaxe':('Stormaxe',(55,196,217)), 'core_bomb':('Core Bomb',(213,63,75)), 'escape_pod':('Escape Pod',(100,174,224)), 'concord_cell':('Concord Cell',(90,221,167)), 'anchor_cell':('Anchor Cell',(144,133,217)), 'uru_ingot':('Uru Ingot',(161,181,206)), 'heart_of_storm':('Heart of the Storm',(74,212,245)), 'living_worldwood':('Living Worldwood',(117,172,78)), 'field_guide':('Incursion Field Guide',(228,191,120)), 'project_cell':('Project Cell',(215,140,75)), 'shield_cell':('Shield Cell',(83,197,245)), 'oxygen_canister':('Oxygen Canister',(84,200,230)), 'missile_token':('Meteor Charge',(203,95,84)), 'ark_kit':('Ark Kit',(104,189,228)), 'merger_crystal':('Merger Crystal',(183,105,227)), 'banishment_key':('Banishment Key',(94,79,167)), 'bargain_seal':('Bargain Seal',(52,182,93))}
+items={'mjolnir':('Mjolnir',(164,188,213)), 'balance_gauntlet':('Balance Gauntlet',(220,153,43)), 'stormaxe':('Stormaxe',(55,196,217)), 'core_bomb':('Core Bomb',(213,63,75)), 'escape_pod':('Escape Pod',(100,174,224)), 'concord_cell':('Concord Cell',(90,221,167)), 'anchor_cell':('Anchor Cell',(144,133,217)), 'uru_ingot':('Uru Ingot',(161,181,206)), 'heart_of_storm':('Heart of the Storm',(74,212,245)), 'living_worldwood':('Living Worldwood',(117,172,78)), 'field_guide':('Incursion Field Guide',(228,191,120)), 'project_cell':('Project Cell',(215,140,75)), 'shield_cell':('Shield Cell',(83,197,245)), 'oxygen_canister':('Oxygen Canister',(84,200,230)), 'raw_uru':('Raw Uru',(146,159,182)), 'titan_scanner':('Singularity Scanner',(195,93,207)), 'ship_drive':('Orbit Drive',(90,140,225)), 'fuel_cell':('Fuel Cell',(222,165,73)), 'missile_token':('Meteor Charge',(203,95,84)), 'ark_kit':('Ark Kit',(104,189,228)), 'merger_crystal':('Merger Crystal',(183,105,227)), 'banishment_key':('Banishment Key',(94,79,167)), 'bargain_seal':('Bargain Seal',(52,182,93))}
 def art(key,c):
  def f(x,y):
   rr=(x-7.5)**2+(y-7.5)**2
@@ -52,10 +52,11 @@ recipes={
  'core_bomb':(['ONO','NGN','ORO'],{'O':'minecraft:obsidian','N':'minecraft:netherite_scrap','G':'minecraft:ghast_tear','R':'minecraft:redstone_block'}),
  'concord_cell':(['DRD','RER','DRD'],{'D':'minecraft:diamond','R':'minecraft:redstone_block','E':'minecraft:ender_pearl'}),
  'anchor_cell':(['OOO','IRI','OOO'],{'O':'minecraft:obsidian','I':'minecraft:iron_block','R':'minecraft:amethyst_shard'}),
- 'uru_ingot':([' N ','IDI',' N '],{'N':'minecraft:netherite_scrap','I':'minecraft:iron_ingot','D':'minecraft:diamond'}),
- 'heart_of_storm':([' A ','ARA',' A '],{'A':'minecraft:amethyst_shard','R':'minecraft:lightning_rod'}),
  'living_worldwood':(['SSS','SLS','SSS'],{'S':'minecraft:oak_sapling','L':'minecraft:oak_log'}),
  'stormaxe':(['UHN',' UW',' W '],{'U':'incursion_mod:uru_ingot','H':'incursion_mod:heart_of_storm','N':'minecraft:netherite_ingot','W':'incursion_mod:living_worldwood'}),
+ 'titan_scanner':(['IRI','RER','IRI'],{'I':'minecraft:iron_ingot','R':'minecraft:redstone','E':'minecraft:ender_eye'}),
+ 'ship_drive':(['ICI','CEC','ICI'],{'I':'minecraft:iron_block','C':'incursion_mod:project_cell','E':'minecraft:ender_pearl'}),
+ 'fuel_cell':([' R ','RCR',' R '],{'R':'minecraft:redstone','C':'minecraft:charcoal'}),
  'oxygen_canister':([' I ','IGI',' I '],{'I':'minecraft:iron_ingot','G':'minecraft:glass_bottle'}),
  'missile_token':(['CRC','RNR','CRC'],{'C':'incursion_mod:project_cell','R':'minecraft:redstone','N':'minecraft:netherite_scrap'}),
  'ark_kit':(['ICI','CPC','ICI'],{'I':'minecraft:iron_block','C':'incursion_mod:project_cell','P':'incursion_mod:escape_pod'}),
@@ -72,7 +73,7 @@ for i in range(1,16):write_json(d/'dimension'/f'earth_{i}.json',{'type':'minecra
 for n,biome in [('space','the_void'),('summit','plains'),('throneworld','badlands'),('prison','desert')]:
  write_json(d/'dimension'/f'{n}.json',{'type':'minecraft:overworld','generator':{'type':'minecraft:flat','settings':{'biome':'minecraft:'+biome,'layers':[{'height':1,'block':'minecraft:bedrock'},{'height':4,'block':'minecraft:stone'},{'height':1,'block':'minecraft:smooth_stone'}],'structure_overrides':[],'lakes':False,'features':False}}})
 print('Generated',len(items),'item textures/models, 19 world definitions,',len(recipes),'recipes, icon and planet art.')
-blocks={'core_altar':('Earth Core Altar',(197,80,100)),'concord_terminal':('Concord Terminal',(73,190,152)),'anchor_pylon':('Anchor Pylon',(123,113,201)), 'project_terminal':('Project Terminal',(215,140,75)), 'shield_terminal':('Shield Terminal',(83,197,245)), 'meteor_silo':('Meteor Silo',(203,95,84)), 'ark_dock':('Ark Dock',(104,189,228)), 'merger_pylon':('Merger Pylon',(183,105,227)), 'exile_gate':('Exile Gate',(94,79,167)), 'bargain_altar':('Bargain Altar',(52,182,93))}
+blocks={'core_altar':('Earth Core Altar',(197,80,100)),'concord_terminal':('Concord Terminal',(73,190,152)),'anchor_pylon':('Anchor Pylon',(123,113,201)), 'project_terminal':('Project Terminal',(215,140,75)), 'shield_terminal':('Shield Terminal',(83,197,245)), 'meteor_silo':('Meteor Silo',(203,95,84)), 'ark_dock':('Ark Dock',(104,189,228)), 'merger_pylon':('Merger Pylon',(183,105,227)), 'exile_gate':('Exile Gate',(94,79,167)), 'bargain_altar':('Bargain Altar',(52,182,93)), 'ship_dock':('Spacecraft Hull',(86,130,166)), 'uru_ore':('Uru Ore',(108,123,155)), 'worldwood_log':('Living Worldwood Log',(112,155,64)), 'verdant_ore':('Verdant Ore',(81,187,86)), 'cinder_ore':('Cinder Ore',(230,100,51)), 'tidal_ore':('Tidal Ore',(45,162,211)), 'grove_ore':('Grove Ore',(88,144,76)), 'frost_ore':('Frost Ore',(178,222,247)), 'forge_ore':('Forge Ore',(155,140,130))}
 for k,(label,col) in blocks.items():
  def texture(x,y,c=col):
   if x==0 or y==0 or x==15 or y==15:return (23,25,33,255)
@@ -84,8 +85,8 @@ for k,(label,col) in blocks.items():
  write_json(a/'models/block'/f'{k}.json',{'parent':'minecraft:block/cube_all','textures':{'all':'incursion_mod:block/'+k}})
  write_json(a/'models/item'/f'{k}.json',{'parent':'incursion_mod:block/'+k})
  lang['block.incursion_mod.'+k]=label
- write_json(d/'loot_table/blocks'/f'{k}.json',{'type':'minecraft:block','pools':[{'rolls':1,'entries':[{'type':'minecraft:item','name':'incursion_mod:'+k}],'conditions':[{'condition':'minecraft:survives_explosion'}]}]})
-for k,c in [('concord_terminal','minecraft:diamond'),('anchor_pylon','minecraft:amethyst_shard'),('project_terminal','minecraft:emerald'),('shield_terminal','minecraft:lapis_block'),('meteor_silo','minecraft:redstone_block'),('ark_dock','minecraft:iron_block'),('merger_pylon','minecraft:amethyst_block'),('exile_gate','minecraft:ender_eye'),('bargain_altar','minecraft:gold_block')]:
+ write_json(d/'loot_table/blocks'/f'{k}.json',{'type':'minecraft:block','pools':[{'rolls':1,'entries':[{'type':'minecraft:item','name':'incursion_mod:'+({'uru_ore':'raw_uru','worldwood_log':'living_worldwood'}.get(k,k[:-4]+'_shard' if k.endswith('_ore') else k))}],'conditions':[{'condition':'minecraft:survives_explosion'}]}]})
+for k,c in [('concord_terminal','minecraft:diamond'),('anchor_pylon','minecraft:amethyst_shard'),('project_terminal','minecraft:emerald'),('shield_terminal','minecraft:lapis_block'),('meteor_silo','minecraft:redstone_block'),('ark_dock','minecraft:iron_block'),('merger_pylon','minecraft:amethyst_block'),('exile_gate','minecraft:ender_eye'),('bargain_altar','minecraft:gold_block'),('ship_dock','minecraft:iron_block')]:
  write_json(d/'recipe'/f'{k}.json',{'type':'minecraft:crafting_shaped','category':'misc','pattern':['OSO','SCS','OSO'],'key':{'O':{'item':'minecraft:obsidian'},'S':{'item':'minecraft:iron_ingot'},'C':{'item':c}},'result':{'id':'incursion_mod:'+k,'count':1}})
 write_json(a/'lang/en_us.json',lang)
 essences={'verdant_shard':('Verdant Shard',(81,187,86)),'cinder_shard':('Cinder Shard',(230,100,51)),'tidal_shard':('Tidal Shard',(45,162,211)),'grove_shard':('Grove Shard',(88,144,76)),'frost_shard':('Frost Shard',(178,222,247)),'forge_shard':('Forge Shard',(155,140,130))}
@@ -107,4 +108,35 @@ for f in sorted((d/'dimension').glob('*.json')):dims['incursion_mod:'+f.stem]=js
 write_json(d/'worldgen/world_preset/incursion.json',{'dimensions':dims})
 write_json(root/'data/minecraft/tags/worldgen/world_preset/normal.json',{'replace':False,'values':['incursion_mod:incursion']})
 lang['generator.incursion_mod.incursion']='Incursion Mod'
+lang['entity.incursion_mod.spacecraft']='Incursion Spacecraft'
 write_json(a/'lang/en_us.json',lang)
+
+# Active stone and cracked-gauntlet visuals use the same persistent item.
+base=art('balance_gauntlet',(220,153,43))
+stones={(5,6):(225,73,91,255),(7,6):(62,187,255,255),(9,6):(105,230,110,255),(11,6):(185,99,235,255),(7,9):(255,221,89,255),(10,9):(255,140,63,255)}
+for key,cracked in [('balance_gauntlet_active',False),('balance_gauntlet_cracked',True)]:
+ def special(x,y,cracked=cracked):
+  v=base(x,y)
+  if cracked and v[3] and (x==y-2 or x==y-3):return (57,42,38,255)
+  return stones.get((x,y),v) if not cracked else v
+ png(a/'textures/item'/f'{key}.png',16,16,special)
+ write_json(a/'models/item'/f'{key}.json',{'parent':'minecraft:item/generated','textures':{'layer0':'incursion_mod:item/'+key}})
+write_json(a/'models/item/balance_gauntlet.json',{'parent':'minecraft:item/generated','textures':{'layer0':'incursion_mod:item/balance_gauntlet'},'overrides':[{'predicate':{'custom_model_data':1},'model':'incursion_mod:item/balance_gauntlet_active'},{'predicate':{'custom_model_data':2},'model':'incursion_mod:item/balance_gauntlet_cracked'}]})
+lang['entity.incursion_mod.thrown_relic']='Thrown Relic'
+write_json(a/'lang/en_us.json',lang)
+
+# Remove obsolete easy crafting recipes from earlier alpha; Uru is forged outdoors, heart bottled during thunder.
+for obsolete in ('uru_ingot','heart_of_storm'):
+ (d/'recipe'/f'{obsolete}.json').unlink(missing_ok=True)
+write_json(root/'data/minecraft/tags/block/mineable/pickaxe.json',{'replace':False,'values':['incursion_mod:'+k for k in blocks if k.endswith('_ore')]})
+write_json(root/'data/minecraft/tags/block/needs_iron_tool.json',{'replace':False,'values':['incursion_mod:'+k for k in blocks if k.endswith('_ore')]})
+write_json(root/'data/minecraft/tags/block/mineable/axe.json',{'replace':False,'values':['incursion_mod:worldwood_log']})
+
+lang.update({'key.incursion_mod.map':'Incursion map','key.categories.incursion_mod':'Incursion Mod','screen.incursion_mod.map':'INC URSION • EARTH MAP'.replace('INC URSION','INCURSION'),'gui.incursion_mod.effects':'Effects: %s','gui.incursion_mod.no_data':'Waiting for server','theme.incursion_mod.green':'Green Frontier','theme.incursion_mod.cinder':'Red Wasteland','theme.incursion_mod.tidal':'Tidal World','theme.incursion_mod.grove':'Ancient Grove','theme.incursion_mod.frost':'Frozen Bastion','theme.incursion_mod.forge':'Highland Forge'})
+write_json(a/'lang/en_us.json',lang)
+
+# All recipes become visible on receiving the field guide; use still depends on server research tier.
+adv_path=d/'advancement/field_guide.json'
+adv=json.loads(adv_path.read_text())
+adv['rewards']={'recipes':['incursion_mod:'+f.stem for f in sorted((d/'recipe').glob('*.json'))]}
+write_json(adv_path,adv)
