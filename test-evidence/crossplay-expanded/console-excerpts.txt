@@ -1,0 +1,89 @@
+Vanilla initial test:
+[18:06:19] [ServerMain/INFO]: Loaded 1294 recipes
+[18:06:23] [Server thread/INFO]: Done (2.155s)! For help, type "help"
+[18:06:32] [Server thread/INFO]: There are 2 data pack(s) enabled: [vanilla (built-in)], [file/Incursion-Crossplay-Expanded-1.1-preview.zip (world)]
+[18:06:32] [Server thread/INFO]: Running function incx:host/reset_state
+[18:06:32] [Server thread/INFO]: Running function incx:host/setup_15
+[18:06:32] [Server thread/INFO]: Running function incx:host/test_timer
+[18:06:32] [Server thread/INFO]: #earths has 15 [incx_g]
+[18:06:32] [Server thread/INFO]: #duration has 300 [incx_g]
+[18:06:32] [Server thread/INFO]: [Not Secure] [Server] dimension-1-loaded
+[18:06:32] [Server thread/INFO]: [Not Secure] [Server] dimension-2-loaded
+[18:06:32] [Server thread/INFO]: [Not Secure] [Server] dimension-3-loaded
+[18:06:32] [Server thread/INFO]: [Not Secure] [Server] dimension-4-loaded
+[18:06:32] [Server thread/INFO]: [Not Secure] [Server] dimension-5-loaded
+[18:06:32] [Server thread/INFO]: [Not Secure] [Server] dimension-6-loaded
+[18:06:32] [Server thread/INFO]: [Not Secure] [Server] dimension-7-loaded
+[18:06:32] [Server thread/INFO]: [Not Secure] [Server] dimension-8-loaded
+[18:06:32] [Server thread/INFO]: [Not Secure] [Server] dimension-9-loaded
+[18:06:32] [Server thread/INFO]: [Not Secure] [Server] dimension-10-loaded
+[18:06:32] [Server thread/INFO]: [Not Secure] [Server] dimension-11-loaded
+[18:06:32] [Server thread/INFO]: [Not Secure] [Server] dimension-12-loaded
+[18:06:32] [Server thread/INFO]: [Not Secure] [Server] dimension-13-loaded
+[18:06:32] [Server thread/INFO]: [Not Secure] [Server] dimension-14-loaded
+[18:06:32] [Server thread/INFO]: [Not Secure] [Server] dimension-15-loaded
+[18:06:32] [Server thread/INFO]: [Not Secure] [Server] dimension-space-loaded
+[18:06:32] [Server thread/INFO]: [Not Secure] [Server] dimension-summit-loaded
+[18:06:32] [Server thread/INFO]: [Not Secure] [Server] dimension-prison-loaded
+[18:06:32] [Server thread/INFO]: [Not Secure] [Server] dimension-exile-loaded
+[18:06:32] [Server thread/INFO]: [Not Secure] [Server] dimension-throneworld-loaded
+[18:06:32] [Server thread/INFO]: Running function incx:host/contact
+[18:06:32] [Server thread/INFO]: Running function incx:host/incursion
+[18:06:32] [Server thread/INFO]: #phase has 2 [incx_g]
+[18:06:32] [Server thread/INFO]: Running function incx:host/midpoint
+[18:06:32] [Server thread/INFO]: #phase has 3 [incx_g]
+[18:06:32] [Server thread/INFO]: #left has 150 [incx_g]
+[18:06:32] [Server thread/INFO]: Running function incx:host/pause
+Vanilla restart:
+[18:07:10] [Server thread/INFO]: Done (1.507s)! For help, type "help"
+[18:07:22] [Server thread/INFO]: #phase has 3 [incx_g]
+[18:07:22] [Server thread/INFO]: #left has 150 [incx_g]
+[18:07:22] [Server thread/INFO]: #paused has 1 [incx_g]
+[18:07:22] [Server thread/INFO]: Running function incx:host/resolve
+[18:07:22] [Server thread/INFO]: #phase has 4 [incx_g]
+[18:07:22] [Server thread/INFO]: #ending has 7 [incx_g]
+Paper full:
+[18:07:59] [Server thread/INFO]: This server is running Paper version 1.21.1-133-ver/1.21.1@3cb8529 (2025-03-28T16:14:36Z) (Implementing API version 1.21.1-R0.1-SNAPSHOT)
+[18:08:33] [Server thread/INFO]: Preparing start region for dimension incx:space
+[18:08:33] [Server thread/INFO]: Preparing start region for dimension incx:summit
+[18:08:34] [Server thread/INFO]: Preparing start region for dimension incx:earth_2
+[18:08:36] [Server thread/INFO]: Preparing start region for dimension incx:prison
+[18:08:36] [Server thread/INFO]: Preparing start region for dimension incx:earth_14
+[18:08:39] [Server thread/INFO]: Preparing start region for dimension incx:exile
+[18:08:42] [Server thread/INFO]: Preparing start region for dimension incx:earth_3
+[18:08:46] [Server thread/INFO]: Preparing start region for dimension incx:earth_15
+[18:08:49] [Server thread/INFO]: Preparing start region for dimension incx:earth_4
+[18:08:55] [Server thread/INFO]: Preparing start region for dimension incx:earth_11
+[18:09:02] [Server thread/INFO]: Preparing start region for dimension incx:earth_10
+[18:09:10] [Server thread/INFO]: Preparing start region for dimension incx:throneworld
+[18:09:10] [Server thread/INFO]: Preparing start region for dimension incx:earth_1
+[18:09:19] [Server thread/INFO]: Preparing start region for dimension incx:earth_13
+[18:09:25] [Server thread/INFO]: Preparing start region for dimension incx:earth_6
+[18:09:30] [Server thread/INFO]: Preparing start region for dimension incx:earth_8
+[18:09:35] [Server thread/INFO]: Preparing start region for dimension incx:earth_9
+[18:09:39] [Server thread/INFO]: Preparing start region for dimension incx:earth_12
+[18:09:42] [Server thread/INFO]: Preparing start region for dimension incx:earth_7
+[18:09:47] [Server thread/INFO]: Preparing start region for dimension incx:earth_5
+[18:09:53] [Server thread/INFO]: Done (128.846s)! For help, type "help"
+[18:09:59] [Server thread/INFO]: #earths has 15 [incx_g]
+[18:09:59] [Server thread/INFO]: #phase has 3 [incx_g]
+[18:09:59] [Server thread/INFO]: #left has 150 [incx_g]
+[18:09:59] [Server thread/INFO]: #phase has 4 [incx_g]
+Paper 3-Earth, plugin start limited by network:
+[18:11:13] [Server thread/INFO]: This server is running Paper version 1.21.1-133-ver/1.21.1@3cb8529 (2025-03-28T16:14:36Z) (Implementing API version 1.21.1-R0.1-SNAPSHOT)
+[18:11:17] [Server thread/INFO]: [floodgate] Loading server plugin floodgate v2.2.5-SNAPSHOT (b143-822957f)
+[18:11:18] [Server thread/INFO]: [ViaVersion] Loading server plugin ViaVersion v5.13.3-SNAPSHOT
+[18:11:20] [Server thread/INFO]: [Geyser-Spigot] Loading server plugin Geyser-Spigot v2.13.0-SNAPSHOT
+[18:11:52] [Server thread/INFO]: Preparing start region for dimension incx:earth_3
+[18:11:55] [Server thread/INFO]: Preparing start region for dimension incx:earth_1
+[18:11:59] [Server thread/INFO]: Preparing start region for dimension incx:summit
+[18:11:59] [Server thread/INFO]: Preparing start region for dimension incx:throneworld
+[18:11:59] [Server thread/INFO]: Preparing start region for dimension incx:prison
+[18:11:59] [Server thread/INFO]: Preparing start region for dimension incx:earth_2
+[18:12:04] [Server thread/INFO]: Preparing start region for dimension incx:space
+[18:12:05] [Server thread/INFO]: Preparing start region for dimension incx:exile
+Caused by: java.net.UnknownHostException: client.discovery.minecraft-services.net
+[18:12:17] [Server thread/INFO]: Done (104.036s)! For help, type "help"
+[18:12:26] [Server thread/INFO]: #earths has 3 [incx_g]
+[18:12:26] [Server thread/INFO]: Function incx:host/setup_15 returned 0
+[18:12:26] [Server thread/INFO]: #earths has 3 [incx_g]
