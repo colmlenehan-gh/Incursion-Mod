@@ -2,8 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "UHN",
-    " UW",
+    "UHU",
+    " IU",
     " W "
   ],
   "key": {
@@ -13,8 +13,8 @@
     "H": {
       "item": "incursion_mod:heart_of_storm"
     },
-    "N": {
-      "item": "minecraft:netherite_ingot"
+    "I": {
+      "item": "minecraft:iron_block"
     },
     "W": {
       "item": "incursion_mod:living_worldwood"

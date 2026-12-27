@@ -2,19 +2,19 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "OSO",
-    "SCS",
-    "OSO"
+    "IPI",
+    "PCP",
+    "IPI"
   ],
   "key": {
-    "O": {
-      "item": "minecraft:obsidian"
-    },
-    "S": {
+    "I": {
       "item": "minecraft:iron_ingot"
     },
+    "P": {
+      "item": "minecraft:oak_planks"
+    },
     "C": {
-      "item": "minecraft:iron_block"
+      "item": "minecraft:copper_ingot"
     }
   },
   "result": {

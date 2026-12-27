@@ -2,22 +2,19 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "ONO",
-    "NGN",
+    "ORO",
+    "RGR",
     "ORO"
   ],
   "key": {
     "O": {
       "item": "minecraft:obsidian"
     },
-    "N": {
-      "item": "minecraft:netherite_scrap"
+    "R": {
+      "item": "minecraft:redstone"
     },
     "G": {
-      "item": "minecraft:ghast_tear"
-    },
-    "R": {
-      "item": "minecraft:redstone_block"
+      "item": "minecraft:gunpowder"
     }
   },
   "result": {

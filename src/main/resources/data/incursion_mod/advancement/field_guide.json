@@ -44,6 +44,7 @@
       "incursion_mod:exile_gate",
       "incursion_mod:field_guide",
       "incursion_mod:fuel_cell",
+      "incursion_mod:heart_of_storm",
       "incursion_mod:living_worldwood",
       "incursion_mod:merger_crystal",
       "incursion_mod:merger_pylon",
@@ -57,7 +58,8 @@
       "incursion_mod:ship_dock",
       "incursion_mod:ship_drive",
       "incursion_mod:stormaxe",
-      "incursion_mod:titan_scanner"
+      "incursion_mod:titan_scanner",
+      "incursion_mod:uru_ingot"
     ]
   }
 }

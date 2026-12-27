@@ -105,7 +105,7 @@
         "settings": "minecraft:overworld",
         "biome_source": {
           "type": "minecraft:fixed",
-          "biome": "minecraft:warm_ocean"
+          "biome": "minecraft:forest"
         }
       }
     },
@@ -127,7 +127,7 @@
         "settings": "minecraft:overworld",
         "biome_source": {
           "type": "minecraft:fixed",
-          "biome": "minecraft:warm_ocean"
+          "biome": "minecraft:forest"
         }
       }
     },
@@ -193,7 +193,7 @@
         "settings": "minecraft:overworld",
         "biome_source": {
           "type": "minecraft:fixed",
-          "biome": "minecraft:warm_ocean"
+          "biome": "minecraft:forest"
         }
       }
     },

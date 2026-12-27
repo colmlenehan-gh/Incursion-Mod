@@ -3,7 +3,7 @@
   "category": "misc",
   "pattern": [
     "IRI",
-    "RER",
+    "RCR",
     "IRI"
   ],
   "key": {
@@ -13,12 +13,12 @@
     "R": {
       "item": "minecraft:redstone"
     },
-    "E": {
-      "item": "minecraft:emerald"
+    "C": {
+      "item": "minecraft:copper_ingot"
     }
   },
   "result": {
     "id": "incursion_mod:project_cell",
-    "count": 1
+    "count": 2
   }
 }

@@ -23,7 +23,7 @@ public final class ShipEntity extends Entity {
  @Override public boolean isPushable(){return false;}
  @Override public InteractionResult interact(Player player,InteractionHand hand){
   if(level().isClientSide)return InteractionResult.SUCCESS;
-  if(player instanceof ServerPlayer p&&IncursionMod.season!=null){try{FleetState.Ship s=IncursionMod.season.fleet.get(shipId);if(!s.crew.contains(IncursionMod.id(p)))throw new IllegalArgumentException("Only invited crew may board");if(!p.startRiding(this,true))throw new IllegalArgumentException("Cannot board");IncursionMod.tell(p,"Boarded ship "+s.id);}catch(IllegalArgumentException ex){IncursionMod.tell(p,ex.getMessage());}return InteractionResult.CONSUME;}
+  if(player instanceof ServerPlayer p&&IncursionMod.season!=null){try{FleetState.Ship s=IncursionMod.season.fleet.get(shipId);if(!s.crew.contains(IncursionMod.id(p))){if(s.invitations.contains(IncursionMod.id(p))){FleetRuntime.board(p,shipId);IncursionMod.save();return InteractionResult.CONSUME;}throw new IllegalArgumentException("Only invited crew may board");}if(!p.startRiding(this,true))throw new IllegalArgumentException("Cannot board");IncursionMod.tell(p,"Boarded ship "+s.id);FleetRuntime.menu(p);}catch(IllegalArgumentException ex){IncursionMod.tell(p,ex.getMessage());}return InteractionResult.CONSUME;}
   return InteractionResult.PASS;
  }
  @Override protected boolean canAddPassenger(Entity passenger){if(level().isClientSide)return super.canAddPassenger(passenger);if(IncursionMod.season==null)return false;FleetState.Ship s=IncursionMod.season.fleet.ships.get(shipId);return s!=null&&s.crew.contains(passenger.getUUID().toString())&&getPassengers().size()<s.capacity;}

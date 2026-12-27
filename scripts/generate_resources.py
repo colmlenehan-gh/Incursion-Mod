@@ -49,13 +49,15 @@ png(a/'textures/gui/planet.png',64,64,planet)
 png(a/'icon.png',128,128,lambda x,y:planet(x,y,128) if (x-63)**2+(y-63)**2<3400 else (18,23,39,255))
 recipes={
  'escape_pod':(['ICI','IRI','IPI'],{'I':'minecraft:iron_ingot','C':'minecraft:glass','R':'minecraft:redstone','P':'minecraft:piston'}),
- 'core_bomb':(['ONO','NGN','ORO'],{'O':'minecraft:obsidian','N':'minecraft:netherite_scrap','G':'minecraft:ghast_tear','R':'minecraft:redstone_block'}),
+ 'core_bomb':(['ORO','RGR','ORO'],{'O':'minecraft:obsidian','R':'minecraft:redstone','G':'minecraft:gunpowder'}),
  'concord_cell':(['DRD','RER','DRD'],{'D':'minecraft:diamond','R':'minecraft:redstone_block','E':'minecraft:ender_pearl'}),
  'anchor_cell':(['OOO','IRI','OOO'],{'O':'minecraft:obsidian','I':'minecraft:iron_block','R':'minecraft:amethyst_shard'}),
  'living_worldwood':(['SSS','SLS','SSS'],{'S':'minecraft:oak_sapling','L':'minecraft:oak_log'}),
- 'stormaxe':(['UHN',' UW',' W '],{'U':'incursion_mod:uru_ingot','H':'incursion_mod:heart_of_storm','N':'minecraft:netherite_ingot','W':'incursion_mod:living_worldwood'}),
+ 'stormaxe':(['UHU',' IU',' W '],{'U':'incursion_mod:uru_ingot','H':'incursion_mod:heart_of_storm','I':'minecraft:iron_block','W':'incursion_mod:living_worldwood'}),
+ 'uru_ingot':(['III','IAI','III'],{'I':'minecraft:iron_ingot','A':'minecraft:amethyst_shard'}),
+ 'heart_of_storm':([' A ','ARA',' A '],{'A':'minecraft:amethyst_shard','R':'minecraft:redstone'}),
  'titan_scanner':(['IRI','RER','IRI'],{'I':'minecraft:iron_ingot','R':'minecraft:redstone','E':'minecraft:ender_eye'}),
- 'ship_drive':(['ICI','CEC','ICI'],{'I':'minecraft:iron_block','C':'incursion_mod:project_cell','E':'minecraft:ender_pearl'}),
+ 'ship_drive':(['III','RCR','III'],{'I':'minecraft:iron_ingot','R':'minecraft:redstone','C':'minecraft:copper_ingot'}),
  'fuel_cell':([' R ','RCR',' R '],{'R':'minecraft:redstone','C':'minecraft:charcoal'}),
  'oxygen_canister':([' I ','IGI',' I '],{'I':'minecraft:iron_ingot','G':'minecraft:glass_bottle'}),
  'missile_token':(['CRC','RNR','CRC'],{'C':'incursion_mod:project_cell','R':'minecraft:redstone','N':'minecraft:netherite_scrap'}),
@@ -68,7 +70,7 @@ recipes={
  'field_guide':(['P','B'],{'P':'minecraft:paper','B':'minecraft:book'})
 }
 for name,(pattern,keys) in recipes.items():write_json(d/'recipe'/f'{name}.json',{'type':'minecraft:crafting_shaped','category':'misc','pattern':pattern,'key':{k:{'item':v} for k,v in keys.items()},'result':{'id':'incursion_mod:'+name,'count':1}})
-biomes=['plains','badlands','warm_ocean','old_growth_pine_taiga','snowy_plains','stony_peaks']
+biomes=['plains','badlands','forest','old_growth_pine_taiga','snowy_plains','stony_peaks']
 for i in range(1,16):write_json(d/'dimension'/f'earth_{i}.json',{'type':'minecraft:overworld','generator':{'type':'minecraft:noise','settings':'minecraft:overworld','biome_source':{'type':'minecraft:fixed','biome':'minecraft:'+biomes[(i-1)%6]}}})
 for n,biome in [('space','the_void'),('summit','plains'),('throneworld','badlands'),('prison','desert')]:
  write_json(d/'dimension'/f'{n}.json',{'type':'minecraft:overworld','generator':{'type':'minecraft:flat','settings':{'biome':'minecraft:'+biome,'layers':[{'height':1,'block':'minecraft:bedrock'},{'height':4,'block':'minecraft:stone'},{'height':1,'block':'minecraft:smooth_stone'}],'structure_overrides':[],'lakes':False,'features':False}}})
@@ -125,16 +127,22 @@ write_json(a/'models/item/balance_gauntlet.json',{'parent':'minecraft:item/gener
 lang['entity.incursion_mod.thrown_relic']='Thrown Relic'
 write_json(a/'lang/en_us.json',lang)
 
-# Remove obsolete easy crafting recipes from earlier alpha; Uru is forged outdoors, heart bottled during thunder.
-for obsolete in ('uru_ingot','heart_of_storm'):
- (d/'recipe'/f'{obsolete}.json').unlink(missing_ok=True)
+# Action edition retains both easy craft recipes and original storm interactions.
 write_json(root/'data/minecraft/tags/block/mineable/pickaxe.json',{'replace':False,'values':['incursion_mod:'+k for k in blocks if k.endswith('_ore')]})
 write_json(root/'data/minecraft/tags/block/needs_iron_tool.json',{'replace':False,'values':['incursion_mod:'+k for k in blocks if k.endswith('_ore')]})
 write_json(root/'data/minecraft/tags/block/mineable/axe.json',{'replace':False,'values':['incursion_mod:worldwood_log']})
 
-lang.update({'key.incursion_mod.map':'Incursion map','key.categories.incursion_mod':'Incursion Mod','screen.incursion_mod.map':'INC URSION • EARTH MAP'.replace('INC URSION','INCURSION'),'gui.incursion_mod.effects':'Effects: %s','gui.incursion_mod.no_data':'Waiting for server','theme.incursion_mod.green':'Green Frontier','theme.incursion_mod.cinder':'Red Wasteland','theme.incursion_mod.tidal':'Tidal World','theme.incursion_mod.grove':'Ancient Grove','theme.incursion_mod.frost':'Frozen Bastion','theme.incursion_mod.forge':'Highland Forge'})
+lang.update({'key.incursion_mod.map':'Incursion map','key.incursion_mod.actions':'Incursion actions','key.categories.incursion_mod':'Incursion Mod','screen.incursion_mod.map':'INC URSION • EARTH MAP'.replace('INC URSION','INCURSION'),'gui.incursion_mod.effects':'Effects: %s','gui.incursion_mod.no_data':'Waiting for server','theme.incursion_mod.green':'Green Frontier','theme.incursion_mod.cinder':'Red Wasteland','theme.incursion_mod.tidal':'Woodland Frontier','theme.incursion_mod.grove':'Ancient Grove','theme.incursion_mod.frost':'Frozen Bastion','theme.incursion_mod.forge':'Highland Forge'})
 write_json(a/'lang/en_us.json',lang)
 
+# Affordable action-edition launch equipment. All recipes yield real registered items.
+for name,pattern,keys,count in [
+ ('ship_dock',['IPI','PCP','IPI'],{'I':'minecraft:iron_ingot','P':'minecraft:oak_planks','C':'minecraft:copper_ingot'},1),
+ ('fuel_cell',[' R ','RCR',' R '],{'R':'minecraft:redstone','C':'minecraft:charcoal'},4),
+ ('oxygen_canister',[' I ','IGI',' I '],{'I':'minecraft:iron_ingot','G':'minecraft:glass_bottle'},4),
+ ('living_worldwood',[' L ','LAL',' L '],{'L':'minecraft:oak_log','A':'minecraft:gold_ingot'},2),
+ ('project_cell',['IRI','RCR','IRI'],{'I':'minecraft:iron_ingot','R':'minecraft:redstone','C':'minecraft:copper_ingot'},2)]:
+ write_json(d/'recipe'/f'{name}.json',{'type':'minecraft:crafting_shaped','category':'misc','pattern':pattern,'key':{k:{'item':v} for k,v in keys.items()},'result':{'id':'incursion_mod:'+name,'count':count}})
 # All recipes become visible on receiving the field guide; use still depends on server research tier.
 adv_path=d/'advancement/field_guide.json'
 adv=json.loads(adv_path.read_text())

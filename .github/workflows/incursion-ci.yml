@@ -1,7 +1,7 @@
 name: Incursion development verification
 on:
   push:
-    branches: [development-v0.2, release-candidate-1.0, crossplay-hosting]
+    branches: [development-v0.2, release-candidate-1.0, crossplay-hosting, action-edition]
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,6 +20,13 @@ jobs:
         env:
           INCX_DATAPACK_TEST: ${{ github.ref_name == 'crossplay-hosting' && '1' || '0' }}
       - run: git diff --exit-code -- src/main/resources
+      - run: python3 scripts/package_action.py
+        if: github.ref_name == 'action-edition'
+      - uses: actions/upload-artifact@v4
+        if: github.ref_name == 'action-edition'
+        with:
+          name: incursion-action-edition
+          path: delivery/*
       - uses: actions/upload-artifact@v4
         if: github.ref_name != 'crossplay-hosting'
         with:

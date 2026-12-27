@@ -10,7 +10,7 @@ import org.joml.Matrix4f;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 public final class IncursionClient implements ClientModInitializer {
- static Snapshot state=null; static long received=0;static boolean effects=true;
+ static boolean jumpWasPressed;static long lastJump; static Snapshot state=null; static long received=0;static boolean effects=true;
  static java.nio.file.Path prefs(){return net.fabricmc.loader.api.FabricLoader.getInstance().getConfigDir().resolve("incursion_client.properties");}
  static void loadPrefs(){try{var p=new java.util.Properties();if(java.nio.file.Files.exists(prefs()))try(var in=java.nio.file.Files.newInputStream(prefs())){p.load(in);}effects=Boolean.parseBoolean(p.getProperty("effects","true"));}catch(java.io.IOException ignored){}}
  static void savePrefs(){try{var p=new java.util.Properties();p.setProperty("effects",Boolean.toString(effects));java.nio.file.Files.createDirectories(prefs().getParent());try(var out=java.nio.file.Files.newOutputStream(prefs())){p.store(out,"Incursion accessibility settings");}}catch(java.io.IOException ignored){}}
@@ -18,7 +18,8 @@ public final class IncursionClient implements ClientModInitializer {
  @Override public void onInitializeClient(){
   loadPrefs();
   var mapKey=net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.registerKeyBinding(new net.minecraft.client.KeyMapping("key.incursion_mod.map",com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM,org.lwjgl.glfw.GLFW.GLFW_KEY_M,"key.categories.incursion_mod"));
-  net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(mc->{while(mapKey.consumeClick())if(mc.player!=null)mc.setScreen(new IncursionMapScreen());});
+  var actionKey=net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.registerKeyBinding(new net.minecraft.client.KeyMapping("key.incursion_mod.actions",com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM,org.lwjgl.glfw.GLFW.GLFW_KEY_I,"key.categories.incursion_mod"));
+  net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(mc->{while(mapKey.consumeClick())if(mc.player!=null)mc.setScreen(new IncursionMapScreen());while(actionKey.consumeClick())if(mc.player!=null&&state!=null)mc.player.connection.sendCommand("incursion");if(mc.player==null||mc.screen!=null){jumpWasPressed=false;lastJump=0;return;}boolean down=mc.options.keyJump.isDown();if(down&&!jumpWasPressed){long now=System.currentTimeMillis();boolean relic=mc.player.getMainHandItem().is(IncursionMod.MJOLNIR)||mc.player.getOffhandItem().is(IncursionMod.MJOLNIR)||mc.player.getMainHandItem().is(IncursionMod.STORMAXE)||mc.player.getOffhandItem().is(IncursionMod.STORMAXE);if(state!=null&&relic&&!mc.player.onGround()&&now-lastJump<=450){mc.player.connection.sendCommand("incursion flight");lastJump=0;}else lastJump=now;}jumpWasPressed=down;});
   net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback.EVENT.register((graphics,delta)->{Snapshot s=state;if(!effects||s==null||s.earth()<=0||s.duration()<=0||s.phase()!=Season.Phase.INCURSION_SECOND_HALF.ordinal())return;float progress=(float)Math.max(0,Math.min(1,1-s.remaining()/(double)s.duration()));if(progress>.8f){int alpha=(int)((progress-.8f)*120);graphics.fill(0,0,graphics.guiWidth(),graphics.guiHeight(),alpha<<24|0x50202a);}});
   net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(IncursionMod.SHIP_TYPE,ShipRenderer::new);
   net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(IncursionMod.RELIC_TYPE,net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
